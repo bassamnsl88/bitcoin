@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+vendor/
+composer.lock
+*.pem
+*.key
+*.log
+.DS_Store
+.phpunit.result.cache
+
+# مخرجات قابلة لإعادة التوليد
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/

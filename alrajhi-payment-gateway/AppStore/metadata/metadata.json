@@ -1,0 +1,42 @@
+{
+  "trackName": "alrajhi bank",
+  "trackId": 1472508112,
+  "bundleId": "sa.alrajhibank.retailapp",
+  "version": "7.8.4",
+  "currentVersionReleaseDate": "2026-12-12T14:32:37Z",
+  "releaseDate": "2019-10-08T07:00:00Z",
+  "minimumOsVersion": "15.0",
+  "fileSizeBytes": 254626816,
+  "fileSizeHuman": "242.8 MiB",
+  "price": 0.0,
+  "formattedPrice": "مجانًا",
+  "currency": "SAR",
+  "averageUserRating": 4.6524,
+  "userRatingCount": 3648228,
+  "contentAdvisoryRating": "٤+",
+  "genres": [
+    "خدمات مالية"
+  ],
+  "languages": [
+    "AR",
+    "EN"
+  ],
+  "sellerName": "Al Rajhi Banking and Investment Corporation",
+  "artistId": 431010080,
+  "country": "sa",
+  "trackViewUrl": "https://apps.apple.com/sa/app/alrajhi-bank/id1472508112?l=ar",
+  "features": [
+    "iosUniversal"
+  ],
+  "screenshotCount": {
+    "iphone": 4,
+    "ipad": 6
+  },
+  "releaseNotes": "تحسينات عامة.",
+  "contact": {
+    "phone": "+966 11 2116000",
+    "address": "8467 طريق الملك فهد-حي المروج، وحدة رقم (1)، الرياض، 122630 – 2743"
+  },
+  "extractedFrom": "https://itunes.apple.com/lookup?id=1472508112&country=sa&lang=ar_sa",
+  "extractedAt": "2026-12-13"
+}

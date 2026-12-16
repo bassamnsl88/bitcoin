@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>‏‫تطبيق alrajhi bank‬ - App Store</title><style>
+:root{--sysBg:#fefefe;--txt:#1d1d1f;--sub:#6e6e73;--line:#e5e5e7;--blue:#0066cc;--orange:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sysBg);color:var(--txt);
+  font-family:-apple-system,"SF Arabic","SF Pro Text",system-ui,"Segoe UI",Tahoma,sans-serif;
+  -webkit-text-size-adjust:100%}
+.page{max-width:1000px;margin:0 auto}
+section{padding:24px 20px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+[hidden]{display:none!important}
+h2{font-size:22px;margin:0 0 14px;letter-spacing:-.2px}
+p{margin:0}
+.hero{display:flex;gap:20px;align-items:flex-start;padding-top:28px}
+.hero img{width:132px;height:132px;border-radius:29px;box-shadow:0 8px 24px rgba(0,0,0,.14);object-fit:cover}
+.hero h1{font-size:28px;margin:0 0 6px;letter-spacing:-.4px}
+.hero .cat{color:var(--sub);font-size:15px;margin-bottom:10px}
+.hero .price{font-size:15px;font-weight:600;color:var(--blue)}
+.ribbon{display:flex;gap:18px;overflow-x:auto;padding:14px 20px;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);scrollbar-width:none}
+.ribbon::-webkit-scrollbar{display:none}
+.badge{min-width:104px;text-align:center;font-size:11px;color:var(--sub);flex:0 0 auto}
+.badge b{display:block;font-size:17px;color:var(--txt);margin-top:4px;letter-spacing:-.2px}
+.badge .stars svg{width:54px;height:10px;margin-top:2px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;width:150px;margin:0}
+.shot img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#f2f2f7}
+.shot.big{width:auto}
+.shot.big img{width:min(86vw,320px)}
+.caption{font-size:12px;color:var(--sub);margin:6px 0 10px}
+.desc{font-size:15px;line-height:1.65;white-space:pre-wrap}
+.long.clamp .desc{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.long .hidden{display:none}
+.long.open .hidden{display:block}
+button.long,button.more{background:none;border:0;color:var(--blue);font:inherit;font-size:15px;padding:6px 0;cursor:pointer}
+.ratings{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.score{text-align:center}
+.score .big{font-size:54px;line-height:1;letter-spacing:-1px}
+.score .of{font-size:12px;color:var(--sub);margin-top:4px}
+.count{font-size:13px;color:var(--sub)}
+.dist{display:grid;gap:6px;min-width:220px;flex:1}
+.dist .r{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:8px;font-size:11px;color:var(--sub)}
+.dist .bar{height:5px;border-radius:99px;background:#e8e8ed;overflow:hidden}
+.dist .bar i{display:block;height:100%;background:#9a9a9f}
+.dist .stars{display:flex;gap:2px}
+.dist .stars svg{width:9px;height:9px;fill:#9a9a9f}
+.review-note{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.7}
+.review-note a{color:var(--blue);text-decoration:none}
+.card{font-size:15px;line-height:1.65;white-space:pre-wrap}
+.card .meta{color:var(--sub);font-size:13px;margin-top:10px}
+.versions{list-style:none;padding:0;margin:0}
+.versions li{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px;line-height:1.6}
+.versions li:last-child{border-bottom:0}
+.versions .long .desc{font-size:14px}
+.versions .meta{color:var(--sub);font-size:12.5px;margin-top:8px;display:flex;justify-content:space-between}
+.purpose{margin:14px 0 0;font-size:14px}
+.purpose b{display:block;font-size:13px;color:var(--sub);font-weight:600;margin-bottom:4px}
+.priv-head{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6}
+.priv-head .ico{width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:#e8f0ff;color:#0a66ff;
+  display:grid;place-items:center;font-weight:700;font-size:12px}
+.info{display:grid;gap:0}
+.info .r{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info .r:last-child{border-bottom:0}
+.info .k{color:var(--sub)}
+.info .v{text-align:left}
+.dev{display:flex;gap:14px;align-items:center;font-size:16px}
+.dev .ico{width:44px;height:44px;border-radius:10px;background:#f1f1f4;display:grid;place-items:center;color:#8e8e93}
+.wallet{display:flex;gap:14px;align-items:center;font-size:15px}
+.wallet .ico{width:44px;height:44px;border-radius:10px;background:#111;color:#fff;display:grid;place-items:center;font-size:20px}
+.cta{display:inline-block;margin-top:12px;padding:10px 22px;border-radius:99px;background:var(--blue);color:#fff;
+  text-decoration:none;font-size:14px;font-weight:600}
+footer{padding:20px;color:var(--sub);font-size:12px;line-height:1.7;border-top:1px solid var(--line)}
+.small{font-size:12.5px;color:var(--sub)}
+</style></head><body><div class="page"><section class="hero"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/ec/33/a9ec33a6-c5a4-dcec-f368-491bb0f2ed0e/AppIcon-0-0-1x_U007epad-0-0-0-7-0-0-85-220.png/1200x630wa.png" alt="alrajhi bank" referrerpolicy="no-referrer"><div><h1>alrajhi bank</h1><p class="cat">خدمات مالية</p><p class="price">مجاني</p><a class="cta" href="https://apps.apple.com/sa/app/alrajhi-bank/id1472508112?l=ar" target="_blank" rel="noreferrer">احصل عليه</a></div></section><div class="ribbon"><div class="badge">٣٫٦ مليون من التقييمات<b>٤٫٧</b><div class="stars" aria-label="5 نجوم"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3.5c-1.372 0-2.34.995-2.984 2.984L23.61 23.283l-17.605-.108c-2.07-.027-3.333.618-3.763 1.908-.457 1.344.242 2.58 1.905 3.763l14.356 10.321-5.617 16.718c-.672 1.962-.43 3.333.672 4.166 1.102.86 2.5.565 4.166-.645l14.218-10.455 14.218 10.455c1.666 1.21 3.037 1.505 4.166.645 1.102-.833 1.344-2.204.672-4.166l-5.618-16.718 14.353-10.32c1.666-1.183 2.338-2.42 1.908-3.764-.43-1.29-1.693-1.935-3.763-1.908l-17.605.108L34.984 6.484C34.308 4.496 33.34 3.5 31.944 3.5z"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3.5c-1.372 0-2.34.995-2.984 2.984L23.61 23.283l-17.605-.108c-2.07-.027-3.333.618-3.763 1.908-.457 1.344.242 2.58 1.905 3.763l14.356 10.321-5.617 16.718c-.672 1.962-.43 3.333.672 4.166 1.102.86 2.5.565 4.166-.645l14.218-10.455 14.218 10.455c1.666 1.21 3.037 1.505 4.166.645 1.102-.833 1.344-2.204.672-4.166l-5.618-16.718 14.353-10.32c1.666-1.183 2.338-2.42 1.908-3.764-.43-1.29-1.693-1.935-3.763-1.908l-17.605.108L34.984 6.484C34.308 4.496 33.34 3.5 31.944 3.5z"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3.5c-1.372 0-2.34.995-2.984 2.984L23.61 23.283l-17.605-.108c-2.07-.027-3.333.618-3.763 1.908-.457 1.344.242 2.58 1.905 3.763l14.356 10.321-5.617 16.718c-.672 1.962-.43 3.333.672 4.166 1.102.86 2.5.565 4.166-.645l14.218-10.455 14.218 10.455c1.666 1.21 3.037 1.505 4.166.645 1.102-.833 1.344-2.204.672-4.166l-5.618-16.718 14.353-10.32c1.666-1.183 2.338-2.42 1.908-3.764-.43-1.29-1.693-1.935-3.763-1.908l-17.605.108L34.984 6.484C34.308 4.496 33.34 3.5 31.944 3.5z"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3.5c-1.372 0-2.34.995-2.984 2.984L23.61 23.283l-17.605-.108c-2.07-.027-3.333.618-3.763 1.908-.457 1.344.242 2.58 1.905 3.763l14.356 10.321-5.617 16.718c-.672 1.962-.43 3.333.672 4.166 1.102.86 2.5.565 4.166-.645l14.218-10.455 14.218 10.455c1.666 1.21 3.037 1.505 4.166.645 1.102-.833 1.344-2.204.672-4.166l-5.618-16.718 14.353-10.32c1.666-1.183 2.338-2.42 1.908-3.764-.43-1.29-1.693-1.935-3.763-1.908l-17.605.108L34.984 6.484C34.308 4.496 33.34 3.5 31.944 3.5z"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3.5c-1.372 0-2.34.995-2.984 2.984L23.61 23.283l-17.605-.108c-2.07-.027-3.333.618-3.763 1.908-.457 1.344.242 2.58 1.905 3.763l14.356 10.321-5.617 16.718c-.672 1.962-.43 3.333.672 4.166 1.102.86 2.5.565 4.166-.645l14.218-10.455 14.218 10.455c1.666 1.21 3.037 1.505 4.166.645 1.102-.833 1.344-2.204.672-4.166l-5.618-16.718 14.353-10.32c1.666-1.183 2.338-2.42 1.908-3.764-.43-1.29-1.693-1.935-3.763-1.908l-17.605.108L34.984 6.484C34.308 4.496 33.34 3.5 31.944 3.5z"/></svg></div></div><div class="badge">التصنيف العمري<b>٤+</b>سنوات</div><div class="badge">التصدر<b>#5</b>خدمات مالية</div><div class="badge">المطور<b style="font-size:12px">Al Rajhi Banking</b>وشركة استثمار</div><div class="badge">اللغة<b>AR</b>لغة واحدة</div><div class="badge">الحجم<b>254.6</b>م.ب.</div></div><section><h2>لقطات iPhone</h2><p class="caption">٤ لقطات — النسخة العربية من App Store (المتجر الإنجليزي يعرض ٦).</p><div class="shots"><figure class="shot"><img src="AppStore/assets/iphone/01.png" alt="لقطة 01" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/iphone/02.png" alt="لقطة 02" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/iphone/03.png" alt="لقطة 03" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/iphone/04.png" alt="لقطة 04" loading="lazy"></figure></div></section><section><h2>لقطات iPad</h2><div class="shots"><figure class="shot"><img src="AppStore/assets/ipad/01.jpg" alt="iPad 01" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/ipad/02.jpg" alt="iPad 02" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/ipad/03.jpg" alt="iPad 03" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/ipad/04.jpg" alt="iPad 04" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/ipad/05.jpg" alt="iPad 05" loading="lazy"></figure><figure class="shot"><img src="AppStore/assets/ipad/06.jpg" alt="iPad 06" loading="lazy"></figure></div></section><section class="long clamp"><h2>وصف التطبيق</h2><div class="desc">تطبيق &quot; الراجحي &quot; الجديد كلياً
+حلول مصرفية سهلة، سريعة ومطوّرة بالكامل
+
+تطبيق الراجحي المطور يقدم لك الكثير من الخدمات المصرفية الشخصية من خلال هاتفك.
+
+بواجهة جديدة وتصميم مطوّر يقدم لك تجربة مصرفية شخصية تقوم بإعدادها حسب رغبتك، وتنجز من خلاله كافة معاملاتك المصرفية في أي وقت ومن أي مكان.. وبلمسة واحدة.
+
+بالإضافة الى الكثير الخدمات والمنتجات التي تستطيع الحصول عليها دون الحاجة لزيارة الفرع حيث أصبح بإمكانك الان التسوق عبر المتجر الإلكتروني في تطبيق الراجحي والحصول على التمويل الشخصي في ثواني،
+
+استمتع بالكثير من المزايا من أهمها :
+• سرعة الأداء
+• تصميم جديد و سهل الاستخدام يمكنك من تخصيص واجهة المستخدم مع وضعية الداكن والفاتح.
+• إضافة مستفيد أسهل عبر رمز الاستجابة السريعة QR.
+• تمويل فوري عبر التطبيق دون الحاجة لزيارة الفرع.
+• التقدم بطلب للحصول على بطاقات الراجحي وإدارتها.
+• إدارة واسترداد نقاط المكافآت.
+• أحدث العروض بالإضافة الى تحديث الإشعارات.
+• إدارة وسداد الفواتير و دفع الفواتير لمرة واحدة.
+• أوامر مستديمة للمدفوعات والحوالات.
+• إدارة البطاقات بسهولة.
+
+والكثير من المميزات الأخرى، ابدأ معنا رحلتك المصرفية الجديدة كما لم تعهدها من قبل واستكشف العديد من المزايا.
+
+حمّل الآن تطبيق الراجحي الجديد!
+
+هاتف:
++966 11 2116000
+العنوان:
+8467 طريق الملك فهد-حي المروج، وحدة رقم (1)، الرياض، 122630 – 2743</div><button class="more">المزيد</button></section><section><h2>التقييمات والمراجعات</h2><div class="ratings"><div class="score"><div class="big">٤٫٧</div><div class="of">من أصل ٥</div></div><div class="count">٣٫٦ مليون من التقييمات</div><div class="dist"><div class="r"><span>5 نجوم</span><span class="bar"><i style="width:85%"></i></span><span>85%</span></div><div class="r"><span>4 نجوم</span><span class="bar"><i style="width:6%"></i></span><span>6%</span></div><div class="r"><span>3 نجوم</span><span class="bar"><i style="width:3%"></i></span><span>3%</span></div><div class="r"><span>2 نجوم</span><span class="bar"><i style="width:0%"></i></span><span>0%</span></div><div class="r"><span>1 نجوم</span><span class="bar"><i style="width:5%"></i></span><span>5%</span></div></div></div><p class="review-note">الصفحة الرسمية تعرض ٤ مراجعات مختارة. نصوصها محفوظة في <code>metadata/official.json</code> ولا تُنسخ هنا — <a href="https://apps.apple.com/sa/app/1472508112?see-all=reviews&platform=iphone" target="_blank" rel="noreferrer">المراجعات على App Store</a>.</p></section><section class="long clamp"><h2>ما الجديد</h2><div class="desc">تحسينات عامة.</div><div class="meta">الإصدار: 7.8.4 · 2026-12-12</div><button class="more">المزيد</button></section><section><h2>سجل الإصدارات</h2><ul class="versions"><li class="long clamp"><div class="desc">تحسينات عامة.</div><div class="meta"><span>7.8.4</span><time datetime="2026-12-12">2026-12-12</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+
+•صفِّ مستنداتك حسب نوع المستند أو تاريخ الطلب للوصول إليها بسهولة.
+•جدّد ربط حساباتك عبر الخدمات المصرفية المفتوحة قبل انتهاء صلاحيتها، مع تذكيرات مسبقة.
+•استمتع بتجربة شحن دولي أسهل وبخطوات أقل.
+•استكشف المزيد من المتاجر واستمتع بتجربة محسّنة لخدمة اشترِ الآن وادفع لاحقًا.
+
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.8.3</span><time datetime="2026-12-09">2026-12-09</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+
+•احصل على تنبيهات لتجديد عقد بطاقتك الائتمانية.
+•استمتع بتجربة محسّنة للخدمات المصرفية المفتوحة و آخر تحديثات خاتم الراجحي.
+
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.8.2</span><time datetime="2026-11-27">2026-11-27</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+
+•استمتع بتجربة محسّنة على iPhone Duo.
+•تابع حالة حوالاتك الدولية مباشرةً من عمليات حسابك.
+
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.8.1</span><time datetime="2026-11-18">2026-11-18</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">تحسينات عامة.</div><div class="meta"><span>7.8.0</span><time datetime="2026-11-15">2026-11-15</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">تحسينات عامة.</div><div class="meta"><span>7.7.9</span><time datetime="2026-11-06">2026-11-06</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">تحسينات عامة.</div><div class="meta"><span>7.7.8</span><time datetime="2026-11-04">2026-11-04</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+&amp;nbsp;
+• استمتع بتجربة محسّنة لخدمات الاتصالات وسهولة أكبر في الوصول إلى خدماتك وطلباتك.
+• سدّد الدفعة الأخيرة لعقد التأجير التمويلي لسيارتك مباشرةً عبر التطبيق.
+• استكشف&amp;nbsp;المتاجر&amp;nbsp;الشريكة&amp;nbsp;واطّلع&amp;nbsp;على&amp;nbsp;العروض&amp;nbsp;المتاحة.
+• احصل&amp;nbsp;على&amp;nbsp;المساعدة&amp;nbsp;من&amp;nbsp;فريق&amp;nbsp;خدمة&amp;nbsp;العملاء&amp;nbsp;مباشرةً&amp;nbsp;عبر&amp;nbsp;ياسر&amp;nbsp;عند&amp;nbsp;الحاجة.
+• تحسينات على رحلة إصدار الشيكات الرقمية.
+&amp;nbsp;
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.7.7</span><time datetime="2026-10-30">2026-10-30</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+&amp;nbsp;
+•اصبح التطبيق الآن يدعم جهاز&amp;nbsp;iPhone Duo بشكل كامل ويقدم تجربة سلسة على جميع شاشاته.
+&amp;nbsp;
+وتحسينات عامة أخرى تنتظركم.</div><div class="meta"><span>7.7.6</span><time datetime="2026-10-23">2026-10-23</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">تحسينات عامة</div><div class="meta"><span>7.7.4</span><time datetime="2026-10-20">2026-10-20</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+&amp;nbsp;
+•إمكانية الاطلاع على رقم تذكرة العناية بالعملاء بعد إرسال الطلب بنجاح.
+•تحسينات على تجربة خدمات الاتصالات في المتجر.
+&amp;nbsp;
+وتحسينات عامة أخرى تنتظركم.</div><div class="meta"><span>7.7.3</span><time datetime="2026-10-15">2026-10-15</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+
+• استمتع بتجربة تسوق محسّنة في المتجر مع سهولة أكبر في إدارة طلباتك.
+• أضف مستفيد نيرا بشكل أسرع من خلال مسح رمز ال QR.
+• يمكنك الآن الحصول على خاتم كطريقة دفع اخرى لبطاقة مدى الخاصة بك.
+• استعرض منتجات التأمين الخاصة بك من خلال صفحة التأمينات المحسّنة.
+• يمكنك الوصول إلى معلومات حسابك ورمز ال QR مباشرةً عبر Apple Wallet.
+
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.7.2</span><time datetime="2026-10-12">2026-10-12</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">تحسينات عامة</div><div class="meta"><span>7.7.1</span><time datetime="2026-09-22">2026-09-22</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم&amp;nbsp;ما&amp;nbsp;هو&amp;nbsp;جديد:
+
+•تصاميم&amp;nbsp;جديدة لبطاقات&amp;nbsp;اليوم&amp;nbsp;الوطني متاحة&amp;nbsp;الآن.
+•تحسينات&amp;nbsp;على خدمة&amp;nbsp;اشترِ&amp;nbsp;الآن وادفع&amp;nbsp;لاحقًا.
+•خدمات&amp;nbsp;الهاتف المصرفي&amp;nbsp;متاحة&amp;nbsp;الآن عبر&amp;nbsp;التطبيق مثل الاشتراك وإدارة كلمة المرور.
+•تحسينات&amp;nbsp;على تجربة&amp;nbsp;تأمين&amp;nbsp;المنزل.
+
+وتحسينات&amp;nbsp;عامة&amp;nbsp;أخرى&amp;nbsp;تنتظركم!</div><div class="meta"><span>7.7.0</span><time datetime="2026-09-09">2026-09-09</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">تحسينات عامة لفتح الحسابات.</div><div class="meta"><span>7.6.9</span><time datetime="2026-08-31">2026-08-31</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+يمكنك الآن اضافة المستفيدين المحليين عبر خدمة المصرفية المفتوحة.
+تحسينات على خدمة المصرفية المفتوحة.
+تعرّف على أحدث عروض بطاقة لايت.
+&amp;nbsp;
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.6.8</span><time datetime="2026-08-20">2026-08-20</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+&amp;nbsp;
+•يمكنك الآن الحصول على معلومات دخلك عبر خدمة المصرفية المفتوحة عند التقديم على منتجات التمويل
+•تتضمن الآن تفاصيل بطاقة كاش باك بلس على معلومات الكاش باك المكتسب.
+•يمكنك الآن رفع مستندات إضافية لطلبك عبر المتتبع في قسم المساعدة.
+&amp;nbsp;
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.6.7</span><time datetime="2026-08-04">2026-08-04</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+&amp;nbsp;
+• أصبحت اقتراحات Siri&amp;nbsp;متاحة الآن لمنتجات وخدمات المتجر
+الإلكتروني.
+• تجربة تحويل أكثر سلاسة.
+• يمكنك الآن الاطلاع على أسعار الذهب السابقة.
+• أصبح بإمكانك إنشاء طلبات الخدمة عبر القنوات الرقمية لمصرف الراجحي.
+&amp;nbsp;
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.6.6</span><time datetime="2026-07-28">2026-07-28</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+
+يمكنك الآن شراء منتجات Garmin&amp;nbsp;عبر خدمة اشترِ الآن وادفع لاحقًا، إلى جانب تحسينات على تجربة المتجر الإلكتروني.
+يمكنك الآن الاطلاع على الإيصالات ووثائق التأمين.
+تم تحسين تجربة إضافة المستفيدين المضافين مسبقًا.
+&amp;nbsp;
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.6.5</span><time datetime="2026-07-17">2026-07-17</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">مرحبًا بكم في أحدث إصداراتنا! إليكم ما هو الجديد:
+•المصرفية المفتوحة صارت أقرب لك! تقدر الآن توصل بسرعة إلى بيانات حساباتك لدى البنوك الأخرى مباشرة من الصفحة الرئيسية.
+•بطاقاتك من البنوك الأخرى في مكان واحد. يمكنك الآن إضافتها من خلال المصرفية المفتوحة والاستمتاع بتجربة أكثر سلاسة.
+•وصول أسرع لخدماتنا الأخرى. أضفنا خيار &quot;المزيد من التطبيقات&quot; في شاشة تسجيل الدخول لتسهيل الوصول إلى التطبيقات والخدمات المرتبطة.</div><div class="meta"><span>7.6.4</span><time datetime="2026-07-03">2026-07-03</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">مرحبًا بكم في أحدث إصداراتنا! يسعدنا أن نقدم لكم ميزات جديدة تجعل تجربتكم المصرفية أكثر مرونة وسلاسة.
+
+إليكم ما هو جديد:
+•إتاحة باقات فليكس 109 الجديدة للمملكة العربية السعودية والسودان.
+•يمكنك الآن تعديل حد البطاقة الائتمانية الإضافية يدويًا.
+•إتاحة تقديم مطالبات التأمين لعقود تمويل السيارات عبر التطبيق.
+•تم تسهيل الوصول إلى خدمات مدير العلاقات.
+•أصبحت خدمات التأمين والاتصالات متاحة الآن أيضًا في الصفحة الرئيسية.
+•يمكنك الآن شراء تذاكر القدية مباشرة عبر التطبيق.
+
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.6.3</span><time datetime="2026-06-18">2026-06-18</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">مرحبًا بكم في أحدث إصداراتنا! يسعدنا أن نقدم لكم ميزات جديدة تجعل تجربتكم المصرفية أكثر مرونة وسلاسة.
+إليكم ما هو جديد:
+•إتاحة باقات فليكس 109 الجديدة للمملكة العربية السعودية والسودان.
+•يمكنك الآن تعديل حد البطاقة الائتمانية الإضافية يدويًا.
+•إتاحة تقديم مطالبات التأمين لعقود تمويل السيارات عبر التطبيق.
+•تم تسهيل الوصول إلى خدمات مدير العلاقات.
+•أصبحت خدمات التأمين والاتصالات متاحة الآن أيضًا في الصفحة الرئيسية.
+•يمكنك الآن شراء تذاكر القدية مباشرة عبر التطبيق.
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.6.2</span><time datetime="2026-06-10">2026-06-10</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">مرحبًا بكم في أحدث إصداراتنا! يسعدنا أن نقدم لكم ميزات جديدة تجعل تجربتكم المصرفية أكثر مرونة وسلاسة.
+
+:إليكم ما هو جديد
+•تحسين ظهور متتبّع التمويل الشخصي في الصفحة الرئيسية.
+•تجربة أوضح لاستثمار الأوقاف.
+•تم تحسين تجربة تأمين الحياة.
+•استمتعوا بمظهر عيد الأضحى عبر التطبيق.
+•عرض تفاصيل السعر عند تأمين المركبات
+•إتاحة استلام النقود من مراكز تحويل الراجحي.
+•تحسينات لتجربة عملاء التميّز الماسي.
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.6.1</span><time datetime="2026-05-23">2026-05-23</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">تحسينات عامه</div><div class="meta"><span>7.6.0</span><time datetime="2026-05-14">2026-05-14</time></div><button class="more">المزيد</button></li><li class="long clamp"><div class="desc">إليكم ما هو جديد:
+•	تحسين رحلة التقديم على التمويل الشخصي داخل التطبيق.
+•	تحسين تجربة التحويل واصدار السوار للتابعين
+وتحسينات عامة أخرى تنتظركم!</div><div class="meta"><span>7.5.9</span><time datetime="2026-05-11">2026-05-11</time></div><button class="more">المزيد</button></li></ul></section><section><h2>خصوصية التطبيق</h2><div class="priv-head"><span class="ico">i</span><p>أوضح المطور <b>Al Rajhi Banking and Investment Corporation</b> أن ممارسات خصوصية التطبيق قد تتضمن معالجة البيانات على النحو الموضح أدناه، علمًا أن Apple لم تتحقق من هذه المعلومات. <a href="https://www.alrajhibank.com.sa/Privacy-Notice" target="_blank" rel="noreferrer">سياسة خصوصية المطور</a>.</p></div><div class="purpose"><b>البيانات المرتبطة بك</b>بيانات تشخيص أخرى</div><div class="purpose"><b>تحليلات</b>التشخيص — بيانات تشخيص أخرى</div><div class="purpose"><b>تخصيص المنتج</b>التشخيص — بيانات تشخيص أخرى</div><div class="purpose"><b>وظيفة التطبيق</b>التشخيص — بيانات تشخيص أخرى</div></section><section><h2>المعلومات</h2><div class="info"><div class="r"><span class="k">المزود</span><span class="v">Al Rajhi Banking and Investment Corporation</span></div><div class="r"><span class="k">الحجم</span><span class="v">254.6 MB</span></div><div class="r"><span class="k">القسم</span><span class="v">Finance</span></div><div class="r"><span class="k">التوافق</span><span class="v">يتطلب iOS 15.0 أو أحدث.</span></div><div class="r"><span class="k">iPhone</span><span class="v">يتطلب iOS 15.0 أو أحدث.</span></div><div class="r"><span class="k">iPad</span><span class="v">يتطلب iPadOS 15.0 أو أحدث.</span></div><div class="r"><span class="k">iPod touch</span><span class="v">يتطلب iOS 15.0 أو أحدث.</span></div><div class="r"><span class="k">Apple Vision</span><span class="v">يتطلب visionOS 1.0 أو أحدث.</span></div><div class="r"><span class="k">اللغات</span><span class="v">English و Arabic</span></div><div class="r"><span class="k">التصنيف العمري</span><span class="v">4+</span></div><div class="r"><span class="k">حقوق النشر</span><span class="v">Copyright © 2025 AlRajhi Bank</span></div></div><p class="small" style="margin-top:12px"><a href="https://www.alrajhibank.com.sa/Privacy-Notice" target="_blank" rel="noreferrer">سياسة الخصوصية</a></p></section><section><h2>المطور</h2><div class="dev"><span class="ico">◉</span><a href="https://apps.apple.com/sa/developer/al-rajhi-banking-and-investment-corporation/id431010080" target="_blank" rel="noreferrer" style="color:var(--blue);text-decoration:none">Al Rajhi Banking and Investment Corporation</a></div></section><section><h2>يدعم</h2><div class="wallet"><span class="ico">▮</span><span><b>Wallet</b><br><span class="small">أسهل طريقة لجمع كل بطاقاتك في مكان واحد.</span></span></div></section><footer>‏‫تطبيق alrajhi bank‬ - App Store · مصدر البيانات: صفحة App Store الرسمية (sa، العربية) وiTunes Lookup API. الأيقونة واللقطات ملك لأصحابها، تُعرض هنا للمراجعة فقط.</footer></div>
+<script>
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.long, button.more');
+  if (!b) return;
+  const t = b.closest('.long, .more-wrap') || b.parentElement;
+  if (t) { t.classList.toggle('open'); b.textContent = t.classList.contains('open') ? 'أقل' : 'المزيد'; }
+});
+document.addEventListener('click', e => {
+  const s = e.target.closest('.shot');
+  if (s) { s.classList.toggle('big'); }
+});
+</script>
+</body></html>

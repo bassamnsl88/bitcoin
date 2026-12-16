@@ -1,0 +1,291 @@
+{
+  "source": {
+    "page": "https://apps.apple.com/sa/app/alrajhi-bank/id1472508112?l=ar",
+    "lookupAr": "https://itunes.apple.com/lookup?id=1472508112&country=sa&lang=ar_sa",
+    "lookupEn": "https://itunes.apple.com/lookup?id=1472508112&country=sa",
+    "reviewsPage": "https://apps.apple.com/sa/app/alrajhi-bank/id1472508112?see-all=reviews&platform=iphone",
+    "fetchedAt": null
+  },
+  "app": {
+    "id": 1472508112,
+    "name": "alrajhi bank",
+    "bundleId": "sa.alrajhibank.retailapp",
+    "category": "Finance",
+    "categoryAr": "خدمات مالية",
+    "price": "مجانًا",
+    "sizeBytes": 254626816,
+    "sizeMB": 254.6,
+    "sizeMiB": 242.8,
+    "version": "7.8.4",
+    "versionDate": "2026-12-12T14:32:37Z",
+    "releaseDate": "2019-10-08T07:00:00Z",
+    "minimumOs": "15.0",
+    "devices": "iPhone · iPad · iPod touch · Apple Vision",
+    "languages": "العربية والإنجليزية",
+    "languageCodes": [
+      "AR",
+      "EN"
+    ],
+    "ageRating": "٤+",
+    "seller": "Al Rajhi Banking and Investment Corporation",
+    "sellerId": 431010080,
+    "genres": [
+      "خدمات مالية"
+    ],
+    "chart": {
+      "position": 5,
+      "chart": "الأكثر تحميلًا · خدمات مالية (App Store السعودية)"
+    },
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/ec/33/a9ec33a6-c5a4-dcec-f368-491bb0f2ed0e/AppIcon-0-0-1x_U007epad-0-0-0-7-0-0-85-220.png/512x512bb.jpg",
+    "iconFile": "AppStore/assets/icon.png",
+    "iconId": ""
+  },
+  "ar": {
+    "description": "تطبيق \" الراجحي \" الجديد كلياً\nحلول مصرفية سهلة، سريعة ومطوّرة بالكامل\n\nتطبيق الراجحي المطور يقدم لك الكثير من الخدمات المصرفية الشخصية من خلال هاتفك.\n\nبواجهة جديدة وتصميم مطوّر يقدم لك تجربة مصرفية شخصية تقوم بإعدادها حسب رغبتك، وتنجز من خلاله كافة معاملاتك المصرفية في أي وقت ومن أي مكان.. وبلمسة واحدة.\n\nبالإضافة الى الكثير الخدمات والمنتجات التي تستطيع الحصول عليها دون الحاجة لزيارة الفرع حيث أصبح بإمكانك الان التسوق عبر المتجر الإلكتروني في تطبيق الراجحي والحصول على التمويل الشخصي في ثواني،\n\nاستمتع بالكثير من المزايا من أهمها :\n• سرعة الأداء\n• تصميم جديد و سهل الاستخدام يمكنك من تخصيص واجهة المستخدم مع وضعية الداكن والفاتح.\n• إضافة مستفيد أسهل عبر رمز الاستجابة السريعة QR.\n• تمويل فوري عبر التطبيق دون الحاجة لزيارة الفرع.\n• التقدم بطلب للحصول على بطاقات الراجحي وإدارتها.\n• إدارة واسترداد نقاط المكافآت.\n• أحدث العروض بالإضافة الى تحديث الإشعارات.\n• إدارة وسداد الفواتير و دفع الفواتير لمرة واحدة.\n• أوامر مستديمة للمدفوعات والحوالات.\n• إدارة البطاقات بسهولة.\n\nوالكثير من المميزات الأخرى، ابدأ معنا رحلتك المصرفية الجديدة كما لم تعهدها من قبل واستكشف العديد من المزايا.\n\nحمّل الآن تطبيق الراجحي الجديد!\n\nهاتف:\n+966 11 2116000\nالعنوان:\n8467 طريق الملك فهد-حي المروج، وحدة رقم (1)، الرياض، 122630 – 2743",
+    "releaseNotes": "تحسينات عامة.",
+    "screenshotCount": {
+      "iPhone": 4,
+      "iPad": 6
+    },
+    "screenshots": {
+      "iPhone": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d1/fe/23/d1fe23c3-9201-8fce-cecb-ccfc4ed2b38c/05fefae9-c8c8-4a20-a102-d5d2c483c530_Retail_AR_4.png/392x696bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ba/ed/45/baed4500-e4e6-20b6-c4b1-91d1f73ad116/45c80cfc-048a-448f-a1c8-555dc2ca87c4_Retail_AR_3.png/392x696bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/98/fa/e5/98fae5e8-48b0-7fe4-d253-16d74d4085bb/a2fa253d-7c14-44f6-a6cd-ea9d58234832_Retail_AR_2.png/392x696bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d6/53/c4/d653c487-0f07-b53e-5e4f-5837a8335e44/0771b349-6fd6-4ba7-9f86-2baafc185df4_Retail_AR_5.png/392x696bb.png"
+      ],
+      "iPad": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bd/fc/7c/bdfc7ce8-58c9-16a4-6229-69f261a12525/iPad-AR-01-Hero.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d6/0a/9e/d60a9e4a-3048-e451-b970-49d45f0cd3c6/v2__U00b7_iPad__U00b7_Arabic__U00b7_02_Card_Skin__U00b7_2064_U00d72752@1x.PNG/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b5/66/09/b566094e-a77d-c855-322e-cf5e6b09674a/iPad-AR-03-BNPL.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/99/a0/3399a043-989d-3d41-8410-5d4572d2357f/iPad-AR-04-Awaeed.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/0f/b3/b90fb3f6-2ff6-2945-b1df-80300b7ea1cd/iPad-AR-05-Marketplace.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/54/c1/9f/54c19f5a-a2cf-1c19-d884-efded22fab0f/iPad-AR-06-Final.png/360x480bb.jpg"
+      ]
+    }
+  },
+  "en": {
+    "description": "The all-new “Al Rajhi” App\nEasy, fast and fully developed banking solutions\nThe cutting-edge Al Rajhi app offers you a suite of personal banking services on your mobile.\nWith an improved interface and a state-of-the-art design, Al Rajhi app provides you with a customized personal banking experience, to manage all your banking operations anytime, anywhere… with just a simple touch.\nIn addition to a wide variety of services and products you can benefit from, without the need to visit the branch, you can shop via the Al Rajhi app eMarket and get personal financing in a matter of seconds.\nEnjoy some of the most important features, including:\n• Enhanced app performance\n• New and user-friendly design with a customized user interface through light or dark modes\n• Adding a beneficiary is now easier via QR code\n• Instant financing through the app without the need to visit the branch\n• Request and manage Al Rajhi cards\n• Latest offers and update notifications\n• Manage and settle bills in addition to one-time bill payments\n• Standing orders for payments and remittances\n• Easily manage cards\nA bundle of services awaits! Start a one-of-a-kind banking journey that will lead you to discover new and improved features.\nDownload the new Al Rajhi app now!",
+    "releaseNotes": "General Enhancements.",
+    "version": "7.8.4",
+    "versionDate": "2026-12-12T14:32:37Z",
+    "screenshotCount": {
+      "iPhone": 6,
+      "iPad": 6
+    },
+    "screenshots": {
+      "iPhone": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/e4/80/80e48011-b69c-0b83-8836-5928f5e4f84b/EN_01_Hero.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/45/d2/7445d2dd-d632-8d1d-59cc-5e6f18d6d051/EN_02_CardSkin.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/b4/47/40b44734-2582-42fe-210e-8f5c24820b4b/EN_03_BuyNowPayLater.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bf/ab/5a/bfab5a6b-db80-712f-de70-aba6262b82e9/EN_04_AwaeedAccount.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/eb/c2/2d/ebc22d2e-e32f-b189-19d5-c3b5f48fbb1c/EN_05_Marketplace.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/70/0f/30/700f302b-2bb9-dac1-a545-6f0be118a023/EN_06_GetStarted.png/320x480bb.jpg"
+      ],
+      "iPad": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2f/ec/11/2fec1148-982f-2bff-a1af-09465135dc5f/iPad-EN-01-Hero.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4c/59/cd/4c59cd0e-3112-2f83-b6af-d4be33a9002c/v2__U00b7_iPad__U00b7_English__U00b7_02_Card_Skin__U00b7_2064_U00d72752@1x.PNG/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/8c/e3/0d8ce31e-0cc2-b335-f51b-a3340296dd79/iPad-EN-03-BNPL.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2c/5c/84/2c5c8484-5eed-7522-c813-896378a94fe9/iPad-EN-04-Awaeed.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/aa/2a/73aa2aff-cb8e-a69a-f9a6-fc5afa7a6e35/iPad-EN-05-Marketplace.png/360x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/51/c4/67/51c467a5-589c-548b-5492-f705bde31204/iPad-EN-06-Final.png/360x480bb.jpg"
+      ]
+    }
+  },
+  "rating": {
+    "average": 4.7,
+    "averageShown": "٤٫٧",
+    "count": 3648228,
+    "countShown": "٣٫٦ مليون من التقييمات",
+    "distribution": {
+      "5": 85,
+      "4": 6,
+      "3": 3,
+      "1": 5
+    }
+  },
+  "privacy": {
+    "linked": [
+      "بيانات تشخيص أخرى"
+    ],
+    "purposes": [
+      "تحليلات",
+      "تخصيص المنتج",
+      "وظيفة التطبيق"
+    ],
+    "policy": "https://www.alrajhibank.com.sa/Privacy-Notice"
+  },
+  "versionHistory": [
+    {
+      "version": "7.8.4",
+      "date": "2026-12-12",
+      "notes": "تحسينات عامة."
+    },
+    {
+      "version": "7.8.3",
+      "date": "2026-12-09",
+      "notes": "إليكم ما هو جديد:\n\n•صفِّ مستنداتك حسب نوع المستند أو تاريخ الطلب للوصول إليها بسهولة.\n•جدّد ربط حساباتك عبر الخدمات المصرفية المفتوحة قبل انتهاء صلاحيتها، مع تذكيرات مسبقة.\n•استمتع بتجربة شحن دولي أسهل وبخطوات أقل.\n•استكشف المزيد من المتاجر واستمتع بتجربة محسّنة لخدمة اشترِ الآن وادفع لاحقًا.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.8.2",
+      "date": "2026-11-27",
+      "notes": "إليكم ما هو جديد:\n\n•احصل على تنبيهات لتجديد عقد بطاقتك الائتمانية.\n•استمتع بتجربة محسّنة للخدمات المصرفية المفتوحة و آخر تحديثات خاتم الراجحي.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.8.1",
+      "date": "2026-11-18",
+      "notes": "إليكم ما هو جديد:\n\n•استمتع بتجربة محسّنة على iPhone Duo.\n•تابع حالة حوالاتك الدولية مباشرةً من عمليات حسابك.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.8.0",
+      "date": "2026-11-15",
+      "notes": "تحسينات عامة."
+    },
+    {
+      "version": "7.7.9",
+      "date": "2026-11-06",
+      "notes": "تحسينات عامة."
+    },
+    {
+      "version": "7.7.8",
+      "date": "2026-11-04",
+      "notes": "تحسينات عامة."
+    },
+    {
+      "version": "7.7.7",
+      "date": "2026-10-30",
+      "notes": "إليكم ما هو جديد:\n\n• استمتع بتجربة محسّنة لخدمات الاتصالات وسهولة أكبر في الوصول إلى خدماتك وطلباتك.\n• سدّد الدفعة الأخيرة لعقد التأجير التمويلي لسيارتك مباشرةً عبر التطبيق.\n• استكشف المتاجر الشريكة واطّلع على العروض المتاحة.\n• احصل على المساعدة من فريق خدمة العملاء مباشرةً عبر ياسر عند الحاجة.\n• تحسينات على رحلة إصدار الشيكات الرقمية.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.7.6",
+      "date": "2026-10-23",
+      "notes": "إليكم ما هو جديد:\n\n•اصبح التطبيق الآن يدعم جهاز iPhone Duo بشكل كامل ويقدم تجربة سلسة على جميع شاشاته.\n\nوتحسينات عامة أخرى تنتظركم."
+    },
+    {
+      "version": "7.7.4",
+      "date": "2026-10-20",
+      "notes": "تحسينات عامة"
+    },
+    {
+      "version": "7.7.3",
+      "date": "2026-10-15",
+      "notes": "إليكم ما هو جديد:\n\n•إمكانية الاطلاع على رقم تذكرة العناية بالعملاء بعد إرسال الطلب بنجاح.\n•تحسينات على تجربة خدمات الاتصالات في المتجر.\n\nوتحسينات عامة أخرى تنتظركم."
+    },
+    {
+      "version": "7.7.2",
+      "date": "2026-10-12",
+      "notes": "إليكم ما هو جديد:\n\n• استمتع بتجربة تسوق محسّنة في المتجر مع سهولة أكبر في إدارة طلباتك.\n• أضف مستفيد نيرا بشكل أسرع من خلال مسح رمز ال QR.\n• يمكنك الآن الحصول على خاتم كطريقة دفع اخرى لبطاقة مدى الخاصة بك.\n• استعرض منتجات التأمين الخاصة بك من خلال صفحة التأمينات المحسّنة.\n• يمكنك الوصول إلى معلومات حسابك ورمز ال QR مباشرةً عبر Apple Wallet.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.7.1",
+      "date": "2026-09-22",
+      "notes": "تحسينات عامة"
+    },
+    {
+      "version": "7.7.0",
+      "date": "2026-09-09",
+      "notes": "إليكم ما هو جديد:\n\n•تصاميم جديدة لبطاقات اليوم الوطني متاحة الآن.\n•تحسينات على خدمة اشترِ الآن وادفع لاحقًا.\n•خدمات الهاتف المصرفي متاحة الآن عبر التطبيق مثل الاشتراك وإدارة كلمة المرور.\n•تحسينات على تجربة تأمين المنزل.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.9",
+      "date": "2026-08-31",
+      "notes": "تحسينات عامة لفتح الحسابات."
+    },
+    {
+      "version": "7.6.8",
+      "date": "2026-08-20",
+      "notes": "إليكم ما هو جديد:\nيمكنك الآن اضافة المستفيدين المحليين عبر خدمة المصرفية المفتوحة.\nتحسينات على خدمة المصرفية المفتوحة.\nتعرّف على أحدث عروض بطاقة لايت.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.7",
+      "date": "2026-08-04",
+      "notes": "إليكم ما هو جديد:\n\n•يمكنك الآن الحصول على معلومات دخلك عبر خدمة المصرفية المفتوحة عند التقديم على منتجات التمويل\n•تتضمن الآن تفاصيل بطاقة كاش باك بلس على معلومات الكاش باك المكتسب.\n•يمكنك الآن رفع مستندات إضافية لطلبك عبر المتتبع في قسم المساعدة.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.6",
+      "date": "2026-07-28",
+      "notes": "إليكم ما هو جديد:\n\n• أصبحت اقتراحات Siri متاحة الآن لمنتجات وخدمات المتجر\nالإلكتروني.\n• تجربة تحويل أكثر سلاسة.\n• يمكنك الآن الاطلاع على أسعار الذهب السابقة.\n• أصبح بإمكانك إنشاء طلبات الخدمة عبر القنوات الرقمية لمصرف الراجحي.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.5",
+      "date": "2026-07-17",
+      "notes": "إليكم ما هو جديد:\n\nيمكنك الآن شراء منتجات Garmin عبر خدمة اشترِ الآن وادفع لاحقًا، إلى جانب تحسينات على تجربة المتجر الإلكتروني.\nيمكنك الآن الاطلاع على الإيصالات ووثائق التأمين.\nتم تحسين تجربة إضافة المستفيدين المضافين مسبقًا.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.4",
+      "date": "2026-07-03",
+      "notes": "مرحبًا بكم في أحدث إصداراتنا! إليكم ما هو الجديد:\n•المصرفية المفتوحة صارت أقرب لك! تقدر الآن توصل بسرعة إلى بيانات حساباتك لدى البنوك الأخرى مباشرة من الصفحة الرئيسية.\n•بطاقاتك من البنوك الأخرى في مكان واحد. يمكنك الآن إضافتها من خلال المصرفية المفتوحة والاستمتاع بتجربة أكثر سلاسة.\n•وصول أسرع لخدماتنا الأخرى. أضفنا خيار \"المزيد من التطبيقات\" في شاشة تسجيل الدخول لتسهيل الوصول إلى التطبيقات والخدمات المرتبطة."
+    },
+    {
+      "version": "7.6.3",
+      "date": "2026-06-18",
+      "notes": "مرحبًا بكم في أحدث إصداراتنا! يسعدنا أن نقدم لكم ميزات جديدة تجعل تجربتكم المصرفية أكثر مرونة وسلاسة.\n\nإليكم ما هو جديد:\n•إتاحة باقات فليكس 109 الجديدة للمملكة العربية السعودية والسودان.\n•يمكنك الآن تعديل حد البطاقة الائتمانية الإضافية يدويًا.\n•إتاحة تقديم مطالبات التأمين لعقود تمويل السيارات عبر التطبيق.\n•تم تسهيل الوصول إلى خدمات مدير العلاقات.\n•أصبحت خدمات التأمين والاتصالات متاحة الآن أيضًا في الصفحة الرئيسية.\n•يمكنك الآن شراء تذاكر القدية مباشرة عبر التطبيق.\n\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.2",
+      "date": "2026-06-10",
+      "notes": "مرحبًا بكم في أحدث إصداراتنا! يسعدنا أن نقدم لكم ميزات جديدة تجعل تجربتكم المصرفية أكثر مرونة وسلاسة.\nإليكم ما هو جديد:\n•إتاحة باقات فليكس 109 الجديدة للمملكة العربية السعودية والسودان.\n•يمكنك الآن تعديل حد البطاقة الائتمانية الإضافية يدويًا.\n•إتاحة تقديم مطالبات التأمين لعقود تمويل السيارات عبر التطبيق.\n•تم تسهيل الوصول إلى خدمات مدير العلاقات.\n•أصبحت خدمات التأمين والاتصالات متاحة الآن أيضًا في الصفحة الرئيسية.\n•يمكنك الآن شراء تذاكر القدية مباشرة عبر التطبيق.\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.1",
+      "date": "2026-05-23",
+      "notes": "مرحبًا بكم في أحدث إصداراتنا! يسعدنا أن نقدم لكم ميزات جديدة تجعل تجربتكم المصرفية أكثر مرونة وسلاسة.\n\n:إليكم ما هو جديد\n•تحسين ظهور متتبّع التمويل الشخصي في الصفحة الرئيسية.\n•تجربة أوضح لاستثمار الأوقاف.\n•تم تحسين تجربة تأمين الحياة.\n•استمتعوا بمظهر عيد الأضحى عبر التطبيق.\n•عرض تفاصيل السعر عند تأمين المركبات\n•إتاحة استلام النقود من مراكز تحويل الراجحي.\n•تحسينات لتجربة عملاء التميّز الماسي.\nوتحسينات عامة أخرى تنتظركم!"
+    },
+    {
+      "version": "7.6.0",
+      "date": "2026-05-14",
+      "notes": "تحسينات عامه"
+    },
+    {
+      "version": "7.5.9",
+      "date": "2026-05-11",
+      "notes": "إليكم ما هو جديد:\n•\tتحسين رحلة التقديم على التمويل الشخصي داخل التطبيق.\n•\tتحسين تجربة التحويل واصدار السوار للتابعين\nوتحسينات عامة أخرى تنتظركم!"
+    }
+  ],
+  "reviewsShownOnPage": {
+    "count": 4,
+    "link": "https://apps.apple.com/sa/app/alrajhi-bank/id1472508112?see-all=reviews&platform=iphone",
+    "all": [
+      {
+        "id": 9368014628,
+        "title": "Missing feature",
+        "stars": 5,
+        "date": "2022-12-06",
+        "author": "QH.5aled",
+        "review": "I don’t know why they remove account information card from being added to Apple wallet?But for sure they need to reverse that decision!!One thing for sure !!  My card can be very safe and secure inside apple wallet and I have very fast access to it!! literally , 2 click away.Yet, they decided to remove the card and every time I need to share my account number I need to open the app go through that lengthy process and share a picture?? if I need picture to share I will open my wallet and screenshot it and share the card?? I don’t know the thought process leads the developers to take such a decision it is the worst decision in every imaginable scenario even if they want to me to save that picture in my photos, I have thousands of them how I’m supposed to find that very fastly.",
+        "developerResponse": ""
+      },
+      {
+        "id": 9743035904,
+        "title": "Mokafa Points system error in stores caused me to lose all my points !",
+        "stars": 5,
+        "date": "2023-03-23",
+        "author": "Crimson772",
+        "review": "Despite being VIP customer; the cashier system at a store has taken all my mokafa points and failed to give me invoice confirming my purchase. Had to call Rajhi for > 30 mins transferred to 5 diff employees to get me to someone who can request my points to be refunded due to store system having error. The store claims they informed rajhi about it!. As a customer, I shouldn’t be subjected to poor treatment because an IT error !! — it has really put me off as an experience. I have to wait 10 days to get my points !! And that’s tamayyuz customer :/ — I’m a bit disappointed. I even submitted a complain to the store as I am 30+ years customer with them !!",
+        "developerResponse": ""
+      },
+      {
+        "id": 12842493598,
+        "title": "blessed",
+        "stars": 5,
+        "date": "2025-07-02",
+        "author": "ajupli",
+        "review": "i would like to express my sincere appreciation for Al Rajhi Bank, which has been an incredible and amazing platform throughout my experience. Over the years, I have noticed a completely hassle-free process with every transaction and online purchase I have made.Although I have been a client for 6 years while working here in Saudi Arabia, I have never once regretted choosing to have my salary deposited with this bank. The convenience, reliability, and exceptional service truly make Al Rajhi Bank stand out.I am genuinely happy and proud to be associated with such a trustworthy institution. I love this bank and promise to continue my loyalty for many years to come.Thank you, Al Rajhi Bank, for making banking so effortless and rewarding!",
+        "developerResponse": "We thank you for trusting our service. We always strive to provide the best to satisfy you and meet your expectations. Your satisfaction is our goal and greatest success."
+      },
+      {
+        "id": 13551469693,
+        "title": "Outstanding Banking Experience With Al Rajhi Bank",
+        "stars": 5,
+        "date": "2025-12-25",
+        "author": "Tahir.Razzaq",
+        "review": "Al Rajhi Bank provides a highly professional and reliable banking experience. The staff are courteous, knowledgeable, and always ready to assist, whether in the branch or through customer support. Their mobile app and online services are modern, secure, and very easy to use, making everyday banking quick and convenient.As a trusted Shariah-compliant bank, Al Rajhi offers a wide range of financial products with transparency and confidence. Their commitment to customer satisfaction, innovation, and service quality truly sets them apart. I strongly recommend Al Rajhi Bank to anyone looking for a dependable and efficient banking partner.",
+        "developerResponse": ""
+      }
+    ]
+  },
+  "contact": {
+    "phone": "+966 11 2116000",
+    "address": "8467 طريق الملك فهد-حي المروج، وحدة رقم (1)، الرياض، 122630 – 2743"
+  }
+}
