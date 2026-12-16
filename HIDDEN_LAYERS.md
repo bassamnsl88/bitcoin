@@ -55,3 +55,8 @@ Render: نفس النصوص موجودة في `docs/hidden-layers.json` بصيغ
 - **مستودع المصدر (fork):** https://github.com/bassamnsl88/bitcoin
 - **الترخيص:** MIT (COPYING) — إشعار الملكية أعلاه لا يغيّر رخصة MIT.
 - **README:** يبقى بالكامل نص Bitcoin Core من المنبع + سطر الملكية في أعلاه.
+
+## سلسلة المصدر (كما تظهر في GitHub)
+
+`bassamnsl88/bitcoin` (هذا المستودع) ← fork من → `bitcoin/bitcoin` (المنبع، MIT).
+عند عرض هذا المستودع يظهر `bitcoin/bitcoin` بوصفه الأصل بعد التوثيق.
