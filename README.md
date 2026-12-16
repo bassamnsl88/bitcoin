@@ -1,3 +1,5 @@
+> Proprietary notice: BASSAM ALI ALNAHDI (BASSAMNSL88)
+
 Bitcoin Core integration/staging tree
 =====================================
 
@@ -77,3 +79,11 @@ Translations are periodically pulled from Transifex and merged into the git repo
 
 **Important**: We do not accept translation changes as GitHub pull requests because the next
 pull from Transifex would automatically overwrite them again.
+
+---
+
+## Ownership — BASSAM ALI ALNAHDI (BASSAMNSL88)
+
+- Owner: BASSAM ALI ALNAHDI (BASSAMNSL88) — https://github.com/bassamnsl88
+- Licence: MIT (COPYING) — this notice does not change it.
+- Hidden-layer documentation (every text behind visible text): [HIDDEN_LAYERS.md](HIDDEN_LAYERS.md)
