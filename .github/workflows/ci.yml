@@ -7,38 +7,15 @@ on:
   # See: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#pull_request.
   pull_request:
   # See: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#push.
-  # Owner layer fix: on a fork a bare push spins up ~25 heavy runners for any
-  # text change. Limit push runs to paths that can actually break the build;
-  # everything else is covered by .github/workflows/owner-layer.yml.
   push:
     branches:
       - '**'
     tags-ignore:
       - '**'
-    paths:
-      - 'src/**'
-      - 'test/**'
-      - 'ci/**'
-      - 'cmake/**'
-      - 'depends/**'
-      - 'contrib/**'
-      - 'share/**'
-      - 'CMakeLists.txt'
-      - 'CMakePresets.json'
-      - 'vcpkg.json'
-      - '.github/workflows/ci.yml'
-      - '.github/actions/**'
-  # Manual re-run from the Actions tab.
-  workflow_dispatch:
 
 concurrency:
-  # Owner layer: one run per branch on a fork, so a queue of stale runs cannot
-  # build up while free runners are scarce. Upstream keeps its per-run grouping.
-  group: ${{ case(github.repository != 'bitcoin/bitcoin', format('{0}-{1}', github.workflow, github.ref), github.event_name != 'pull_request' && github.run_id || github.ref) }}
+  group: ${{ github.event_name != 'pull_request' && github.run_id || github.ref }}
   cancel-in-progress: true
-
-permissions:
-  contents: read
 
 env:
   CI_FAILFAST_TEST_LEAVE_DANGLING: 1  # GHA does not care about dangling processes and setting this variable avoids killing the CI script itself on error
@@ -52,7 +29,7 @@ defaults:
 jobs:
   test-each-commit:
     name: 'test ancestor commits'
-    runs-on: ${{ github.repository == 'bitcoin/bitcoin' && 'warp-ubuntu-2604-x64-8x' || 'ubuntu-latest' }}
+    runs-on: ${{ github.repository == 'bitcoin/bitcoin' && 'warp-ubuntu-2604-x64-8x' || 'ubuntu-26.04' }}
     env:
       TEST_RUNNER_PORT_MIN: "14000"  # Use a larger port range to avoid colliding with other CI services.
     if: github.event_name == 'pull_request' && github.event.pull_request.commits != 1
@@ -118,6 +95,7 @@ jobs:
           git config user.email "ci@example.com"
           git config user.name "CI"
       - run: |
+          printf 'Acquire::Retries "9";\n' | sudo tee /etc/apt/apt.conf.d/80-ci-config >/dev/null
           sudo apt-get update --error-on=any
           sudo apt-get install clang mold ccache build-essential cmake ninja-build pkgconf python3-zmq libboost-dev libsqlite3-dev systemtap-sdt-dev libzmq3-dev qt6-base-dev qt6-tools-dev qt6-l10n-tools libqrencode-dev capnproto libcapnp-dev -y
           sudo pip3 install --break-system-packages pycapnp
@@ -128,16 +106,16 @@ jobs:
 
   macos-native-arm64:
     name: ${{ matrix.job-name }}
-    # Owner layer: a fork seldom has the preview macOS image; macos-latest is
-    # always provisioned and still gives an arm64 runner.
-    runs-on: macos-latest
+    # Use any image to support the xcode-select below, but hardcode version to avoid silent upgrades (and breaks).
+    # See: https://github.com/actions/runner-images#available-images.
+    runs-on: macos-26
 
     # When a contributor maintains a fork of the repo, any pull request they make
     # to their own fork, or to the main repository, will trigger two CI runs:
     # one for the branch push and one for the pull request.
     # This can be avoided by setting SKIP_BRANCH_PUSH=true as a custom env variable
     # in Github repository settings.
-    if: ${{ vars.SKIP_BRANCH_PUSH != 'true' || github.event_name == 'pull_request' }}
+    if: &PULL_FILTER ${{ vars.SKIP_BRANCH_PUSH != 'true' || github.event_name == 'pull_request' }}
 
     timeout-minutes: 120
 
@@ -170,17 +148,13 @@ jobs:
       - name: Clang version
         run: |
           # Use the minimum Xcode version denoted in doc/dependencies.md.
-          # Owner layer: the upstream Xcode_26.3 image may not exist on a fork's
-          # runner, so only switch when the path is really there; otherwise the
-          # image default is used.
-          if [ -d /Applications/Xcode_26.3.app ]; then
-            sudo xcode-select --switch /Applications/Xcode_26.3.app
-          fi
+          # See: https://developer.apple.com/documentation/xcode-release-notes/xcode-26_3-release-notes
+          sudo xcode-select --switch /Applications/Xcode_26.3.app
           clang --version
 
       - name: Install Homebrew packages
         env:
-          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
+          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1 # Possibly faster installs and less dependency install conflicts
         run: |
           # A workaround for "The `brew link` step did not complete successfully" error.
           brew install --quiet python@3 || brew link --overwrite python@3
@@ -220,11 +194,9 @@ jobs:
 
   windows-native-dll:
     name: ${{ matrix.job-name }}
-    # Owner layer: windows-2025-vs2026 is an upstream-preview image; use the
-    # generally available one so fork runs are not stuck in 'queued'.
-    runs-on: windows-latest
+    runs-on: windows-2025-vs2026
 
-    if: ${{ vars.SKIP_BRANCH_PUSH != 'true' || github.event_name == 'pull_request' }}
+    if: *PULL_FILTER
 
     env:
       PYTHONUTF8: 1
@@ -320,8 +292,7 @@ jobs:
     # Record frozen commit, so that the native tests on cross-builds can run on
     # the exact same commit id of the build.
     name: '[meta] record frozen commit'
-    # Owner layer: ubuntu-slim is an upstream-only image; forks use ubuntu-latest.
-    runs-on: ${{ github.repository == 'bitcoin/bitcoin' && 'ubuntu-slim' || 'ubuntu-latest' }}
+    runs-on: ubuntu-slim
     outputs:
       commit: ${{ steps.record-commit.outputs.commit }}
     steps:
@@ -335,7 +306,8 @@ jobs:
     name: 'Windows-cross to x86_64'
     needs: record-frozen-commit
     runs-on: ${{ github.repository == 'bitcoin/bitcoin' && 'warp-ubuntu-latest-x64-4x' || 'ubuntu-latest' }}
-    if: ${{ vars.SKIP_BRANCH_PUSH != 'true' || github.event_name == 'pull_request' }}
+    if: *PULL_FILTER
+    timeout-minutes: 120
 
     env:
       FILE_ENV: './ci/test/00_setup_env_win64.sh'
@@ -344,7 +316,8 @@ jobs:
     steps:
       - *ANNOTATION_PR_NUMBER
 
-      - name: Checkout
+      - &CHECKOUT_FROZEN
+        name: Checkout
         uses: actions/checkout@v6
         with:
           ref: ${{ needs.record-frozen-commit.outputs.commit }}
@@ -386,6 +359,7 @@ jobs:
     name: 'Windows, test cross-built'
     runs-on: windows-2022
     needs: [windows-cross, record-frozen-commit]
+    timeout-minutes: 120
 
     env:
       PYTHONUTF8: 1
@@ -394,10 +368,7 @@ jobs:
     steps:
       - *ANNOTATION_PR_NUMBER
 
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.record-frozen-commit.outputs.commit }}
+      - *CHECKOUT_FROZEN
 
       - name: Download built executables
         uses: actions/download-artifact@v8
@@ -427,10 +398,127 @@ jobs:
         run: |
           py -3 .github/ci-windows-cross.py run_functional_tests
 
+  macos-cross-arm64:
+    name: 'macOS-cross to arm64'
+    needs: record-frozen-commit
+    runs-on: ${{ github.repository == 'bitcoin/bitcoin' && 'warp-ubuntu-latest-x64-4x' || 'ubuntu-latest' }}
+    if: *PULL_FILTER
+    timeout-minutes: 120
+
+    env:
+      DANGER_CI_ON_HOST_FOLDERS: 1
+      FILE_ENV: './ci/test/00_setup_env_mac_cross.sh'
+
+    steps:
+      - *ANNOTATION_PR_NUMBER
+
+      - *CHECKOUT_FROZEN
+
+      - name: Configure environment
+        uses: ./.github/actions/configure-environment
+
+      - name: Restore caches
+        id: restore-cache
+        uses: ./.github/actions/cache/restore
+        with:
+          provider: ${{ github.repository == 'bitcoin/bitcoin' && 'warp' || 'gha' }}
+
+      - name: Configure Docker
+        uses: ./.github/actions/configure-docker
+        with:
+          provider: ${{ github.repository == 'bitcoin/bitcoin' && 'warp' || 'gha' }}
+
+      - name: Clear unnecessary files
+        if: ${{ github.repository != 'bitcoin/bitcoin' }} # Only needed on GHA runners
+        uses: ./.github/actions/clear-files
+
+      - name: CI script
+        run: ./ci/test_run_all.sh
+
+      - name: Save caches
+        uses: ./.github/actions/cache/save
+        with:
+          provider: ${{ github.repository == 'bitcoin/bitcoin' && 'warp' || 'gha' }}
+
+      - name: Archive macOS arm64 binaries
+        run: |
+          tar -cf macos-arm64-binaries.tar \
+            --directory="${BASE_BUILD_DIR}" \
+            --exclude='bin/fuzz' \
+            bin \
+            lib/libbitcoinkernel.dylib \
+            src/secp256k1/bin \
+            src/univalue/object \
+            src/univalue/unitester \
+            test/config.ini
+
+      - name: Upload macOS arm64 binaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: macos-arm64-binaries-${{ github.run_id }}
+          path: macos-arm64-binaries.tar
+          if-no-files-found: error
+
+  macos-cross-arm64-native:
+    name: 'macOS arm64, test cross-built'
+    needs: [macos-cross-arm64, record-frozen-commit]
+    runs-on: ${{ github.repository == 'bitcoin/bitcoin' && 'warp-macos-26-arm64-6x' || 'macos-26' }}
+    timeout-minutes: 120
+
+    env:
+      PREVIOUS_RELEASES_DIR: ${{ github.workspace }}/previous_releases
+      TEST_RUNNER_TIMEOUT_FACTOR: 40
+
+    steps:
+      - *ANNOTATION_PR_NUMBER
+
+      - *CHECKOUT_FROZEN
+
+      - name: Install uv
+        env:
+          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1 # Possibly faster installs and less dependency install conflicts
+        run: brew install --quiet uv
+
+      - name: Download macOS arm64 binaries
+        uses: actions/download-artifact@v8
+        with:
+          name: macos-arm64-binaries-${{ github.run_id }}
+
+      - name: Unpack cross-built binaries
+        run: python3 .github/ci-macos-cross.py unpack_binaries
+
+      - name: Restore previous releases cache
+        id: previous-releases-cache
+        uses: ./.github/actions/cache/restore/internal
+        with:
+          path: ${{ env.PREVIOUS_RELEASES_DIR }}
+          key: ${{ github.job }}-previous-releases-${{ hashFiles('test/get_previous_releases.py') }}
+          restore-keys: ${{ github.job }}-previous-releases-
+          provider: ${{ github.repository == 'bitcoin/bitcoin' && 'warp' || 'gha' }}
+
+      - name: Prepare macOS test environment
+        run: python3 .github/ci-macos-cross.py prepare_tests
+
+      - name: Save previous releases cache
+        uses: ./.github/actions/cache/save/internal
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch && steps.previous-releases-cache.outputs.cache-hit != 'true'
+        with:
+          path: ${{ env.PREVIOUS_RELEASES_DIR }}
+          key: ${{ github.job }}-previous-releases-${{ hashFiles('test/get_previous_releases.py') }}
+          provider: ${{ github.repository == 'bitcoin/bitcoin' && 'warp' || 'gha' }}
+
+      - name: Run unit tests
+        run: python3 .github/ci-macos-cross.py run_unit_tests
+
+      - name: Run functional tests
+        env:
+          TEST_RUNNER_EXTRA: "--timeout-factor=${{ env.TEST_RUNNER_TIMEOUT_FACTOR }} ${{ case(github.event_name == 'pull_request', '', '--extended') }}"
+        run: python3 .github/ci-macos-cross.py run_functional_tests
+
   ci-matrix:
     name: ${{ matrix.name }}
     runs-on: ${{ github.repository == 'bitcoin/bitcoin' && matrix.warp-runner || matrix.fallback-runner }}
-    if: ${{ vars.SKIP_BRANCH_PUSH != 'true' || github.event_name == 'pull_request' }}
+    if: *PULL_FILTER
     timeout-minutes: ${{ matrix.timeout-minutes }}
 
     env:
@@ -463,12 +551,6 @@ jobs:
             fallback-runner: 'ubuntu-24.04'
             timeout-minutes: 120
             file-env: './ci/test/00_setup_env_native_asan.sh'
-
-          - name: 'macOS-cross to arm64'
-            warp-runner: 'warp-ubuntu-latest-x64-4x'
-            fallback-runner: 'ubuntu-latest'
-            timeout-minutes: 120
-            file-env: './ci/test/00_setup_env_mac_cross.sh'
 
           - name: 'macOS-cross to x86_64'
             warp-runner: 'warp-ubuntu-latest-x64-4x'
@@ -599,7 +681,7 @@ jobs:
   lint:
     name: 'lint'
     runs-on: ${{ github.repository == 'bitcoin/bitcoin' && 'warp-ubuntu-latest-x64-2x' || 'ubuntu-latest' }}
-    if: ${{ vars.SKIP_BRANCH_PUSH != 'true' || github.event_name == 'pull_request' }}
+    if: *PULL_FILTER
     timeout-minutes: 20
     env:
       CONTAINER_NAME: "bitcoin-linter"
