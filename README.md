@@ -87,3 +87,5 @@ pull from Transifex would automatically overwrite them again.
 - Owner: BASSAM ALI ALNAHDI (BASSAMNSL88) — https://github.com/bassamnsl88
 - Licence: MIT (COPYING) — this notice does not change it.
 - Hidden-layer documentation (every text behind visible text): [HIDDEN_LAYERS.md](HIDDEN_LAYERS.md)
+
+- Upstream: bitcoin/bitcoin (MIT) — this repository is a fork; owner of the fork: BASSAM ALI ALNAHDI (BASSAMNSL88).
