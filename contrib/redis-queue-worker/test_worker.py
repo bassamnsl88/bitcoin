@@ -1,5 +1,6 @@
 import json
 import logging
+from pathlib import Path
 import threading
 import unittest
 
@@ -60,6 +61,30 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(key_count, 2)
         self.assertEqual((processing, results, message), ("processing", "results", '{"id":7}'))
         self.assertEqual(json.loads(result)["status"], "acknowledged")
+
+    def test_service_uses_restricted_user_and_hardening(self):
+        service = Path(__file__).with_name("redis-queue-worker.service").read_text()
+
+        for setting in (
+            "User=redis-worker",
+            "Group=redis-worker",
+            "NoNewPrivileges=yes",
+            "PrivateTmp=yes",
+            "ProtectSystem=strict",
+            "ProtectHome=yes",
+            "RestrictSUIDSGID=yes",
+        ):
+            with self.subTest(setting=setting):
+                self.assertIn(f"\n{setting}\n", service)
+
+    def test_readme_installs_redis_credentials_as_private(self):
+        readme = Path(__file__).with_name("README.md").read_text()
+
+        self.assertIn(
+            "sudo install -m 0640 -o root -g redis-worker /dev/null "
+            "/etc/redis-queue-worker.env",
+            readme,
+        )
 
 
 if __name__ == "__main__":
