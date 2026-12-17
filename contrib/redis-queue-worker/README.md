@@ -71,9 +71,12 @@ bleibt die Nachricht in der Verarbeitungsliste und wird beim nächsten Start
 wiederhergestellt.
 
 `redis_queue_worker.health.health_check(redis_client)` liefert `ok`,
-`processed_count`, `dead_letter_depth` und `last_error_ts`. Der Zeitstempel ist
-die Unix-Zeit des letzten Redis-Fehlers im aktuellen Prozess. Der Worker stellt
-selbst keinen HTTP-Endpunkt bereit.
+`processed_count`, `dead_letter_depth` und `last_error_ts` sowie die lokalen
+Statistiken `processed`, `failed`, `dead_lettered`, `retried`,
+`last_latency_ms` und `uptime_seconds`. Der Zeitstempel ist die Unix-Zeit des
+letzten Redis-Fehlers im aktuellen Prozess. Die lokalen Statistiken werden als
+JSON-serialisierbare Momentaufnahme bereitgestellt; der Worker stellt selbst
+keinen HTTP-Endpunkt bereit.
 
 ## Nachrichtenformat
 

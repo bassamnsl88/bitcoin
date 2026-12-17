@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from typing import Final, Protocol
+
+from .metrics import DEFAULT_WORKER_METRICS, WorkerMetrics
 
 
 ACK_SCRIPT: Final[str] = """
@@ -101,8 +104,13 @@ def acknowledge_message(
     message: str,
     result: str,
     logger: logging.Logger,
+    metrics: WorkerMetrics | None = None,
 ) -> bool:
     """Atomically remove a message from processing and append its result."""
+    worker_metrics = (
+        metrics if metrics is not None else DEFAULT_WORKER_METRICS
+    )
+    started_at = time.perf_counter()
     acknowledged = client.eval(
         ACK_SCRIPT,
         3,
@@ -112,9 +120,12 @@ def acknowledge_message(
         message,
         result,
     )
+    latency_ms = (time.perf_counter() - started_at) * 1000
     if acknowledged:
+        worker_metrics.record_ack(latency_ms)
         logger.info("Message acknowledged")
     else:
+        worker_metrics.record_failure()
         logger.warning("Message was no longer in the processing queue")
     return bool(acknowledged)
 
@@ -124,9 +135,13 @@ def dead_letter_message(
     processing_queue: str,
     message: str,
     attempts: int,
+    metrics: WorkerMetrics | None = None,
 ) -> bool:
     """Move a failed message to the bounded dead-letter list atomically."""
-    return bool(
+    worker_metrics = (
+        metrics if metrics is not None else DEFAULT_WORKER_METRICS
+    )
+    was_dead_lettered = bool(
         client.eval(
             DEAD_LETTER_SCRIPT,
             3,
@@ -138,3 +153,6 @@ def dead_letter_message(
             str(MAX_DEAD_LETTER_LENGTH),
         )
     )
+    if was_dead_lettered:
+        worker_metrics.record_dead_letter()
+    return was_dead_lettered
