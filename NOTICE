@@ -1,8 +1,8 @@
-Proprietary notice — fork bassamnsl88/bitcoin
+This repository is a fork of https://github.com/bitcoin/bitcoin.
 
-Owner: BASSAM ALI ALNAHDI (BASSAMNSL88)
-GitHub: https://github.com/bassamnsl88
+Bitcoin Core upstream code remains under the MIT License. See COPYING and
+LICENSE for the license text and upstream copyright notices.
 
-Bitcoin Core is released under the MIT licence (see COPYING).
-This notice records the owner of this fork only and does not alter the MIT licence.
-Hidden-layer documentation: see HIDDEN_LAYERS.md.
+The repository is maintained by bassamnsl88. Fork maintenance does not
+transfer or claim exclusive ownership of upstream code or third-party assets.
+See HIDDEN.md for the static hidden-content inventory and its limitations.

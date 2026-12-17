@@ -1,4 +1,7 @@
-> Proprietary notice: BASSAM ALI ALNAHDI (BASSAMNSL88)
+> Fork of [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin), maintained by
+> [bassamnsl88](https://github.com/bassamnsl88). Bitcoin Core upstream code
+> remains under the MIT License; see [COPYING](COPYING). Fork maintenance does
+> not claim exclusive ownership of upstream code or third-party assets.
 
 Bitcoin Core integration/staging tree
 =====================================
@@ -82,10 +85,11 @@ pull from Transifex would automatically overwrite them again.
 
 ---
 
-## Ownership — BASSAM ALI ALNAHDI (BASSAMNSL88)
+## Fork and provenance
 
-- Owner: BASSAM ALI ALNAHDI (BASSAMNSL88) — https://github.com/bassamnsl88
-- Licence: MIT (COPYING) — this notice does not change it.
-- Hidden-layer documentation (every text behind visible text): [HIDDEN_LAYERS.md](HIDDEN_LAYERS.md)
-
-- Upstream: bitcoin/bitcoin (MIT) — this repository is a fork; owner of the fork: BASSAM ALI ALNAHDI (BASSAMNSL88).
+This repository is a fork of [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin).
+The fork is maintained by [bassamnsl88](https://github.com/bassamnsl88); this
+does not transfer ownership of upstream Bitcoin Core code or third-party
+assets. Bitcoin Core is distributed under the MIT License (see [COPYING](COPYING)
+and [LICENSE](LICENSE)). See [HIDDEN.md](HIDDEN.md) for the static
+hidden-content inventory and its limitations.
