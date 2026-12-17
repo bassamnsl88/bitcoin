@@ -9,7 +9,7 @@ Nachrichten nicht als Code.
 ## Voraussetzungen
 
 - Linux mit `systemd`
-- Python 3.9 oder neuer
+- Python 3.12 oder neuer
 - Redis 2.8 oder neuer, erreichbar über eine Redis-URL
 
 ## Installation
@@ -20,7 +20,10 @@ Repositorys aus:
 ```sh
 sudo useradd --system --home /opt/redis-queue-worker --shell /usr/sbin/nologin redis-worker
 sudo install -d -o redis-worker -g redis-worker /opt/redis-queue-worker
+sudo install -d -o redis-worker -g redis-worker /opt/redis-queue-worker/redis_queue_worker
 sudo install -o redis-worker -g redis-worker worker.py requirements.txt /opt/redis-queue-worker/
+sudo install -o redis-worker -g redis-worker redis_queue_worker/*.py \
+  /opt/redis-queue-worker/redis_queue_worker/
 sudo -u redis-worker python3 -m venv /opt/redis-queue-worker/.venv
 sudo -u redis-worker /opt/redis-queue-worker/.venv/bin/pip install \
   -r /opt/redis-queue-worker/requirements.txt
@@ -61,10 +64,16 @@ sudo systemctl start redis-queue-worker.service
 
 `SIGTERM` und `SIGINT` lösen einen kontrollierten Stopp aus. Bei
 Redis-Verbindungsfehlern versucht der Worker die Verbindung mit exponentieller
-Wartezeit erneut. Nachrichten, die beim Beenden noch in der Verarbeitungsliste
-liegen, werden beim nächsten Start zurück in die Eingabeliste verschoben.
-Wenn der Prozess während eines Redis-Ausfalls beendet wird, bleibt eine
-unbestätigte Nachricht ebenfalls zur Wiederaufnahme gespeichert.
+Wartezeit erneut. Nach fünf fehlgeschlagenen Bestätigungen wird die Nachricht
+atomar nach `worker:dead-letter` verschoben. Die Liste behält höchstens die
+letzten 1.000 Einträge; bei einem Redis-Ausfall während dieser Verschiebung
+bleibt die Nachricht in der Verarbeitungsliste und wird beim nächsten Start
+wiederhergestellt.
+
+`redis_queue_worker.health.health_check(redis_client)` liefert `ok`,
+`processed_count`, `dead_letter_depth` und `last_error_ts`. Der Zeitstempel ist
+die Unix-Zeit des letzten Redis-Fehlers im aktuellen Prozess. Der Worker stellt
+selbst keinen HTTP-Endpunkt bereit.
 
 ## Nachrichtenformat
 
@@ -86,5 +95,6 @@ sicher erreichen können.
 
 ```sh
 python3 -m pip install -r requirements.txt
-python3 -m unittest -v test_worker.py
+python3 -m py_compile worker.py test_worker.py redis_queue_worker/*.py
+python3 -m unittest -v
 ```
