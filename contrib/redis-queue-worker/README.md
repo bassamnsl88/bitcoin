@@ -1,0 +1,90 @@
+# Redis-Queue-Worker
+
+Dieser einfache Python-Worker liest JSON-Nachrichten aus einer Redis-Liste,
+verschiebt sie atomar in eine Verarbeitungsliste und legt eine Bestätigung in
+einer Ergebnisliste ab. Ungültiges JSON wird als abgelehnte Nachricht
+zurückgegeben. Der Worker führt keine Befehle aus und interpretiert die
+Nachrichten nicht als Code.
+
+## Voraussetzungen
+
+- Linux mit `systemd`
+- Python 3.9 oder neuer
+- Redis 2.8 oder neuer, erreichbar über eine Redis-URL
+
+## Installation
+
+Führe die folgenden Befehle im Verzeichnis `contrib/redis-queue-worker` des
+Repositorys aus:
+
+```sh
+sudo useradd --system --home /opt/redis-queue-worker --shell /usr/sbin/nologin redis-worker
+sudo install -d -o redis-worker -g redis-worker /opt/redis-queue-worker
+sudo install -o redis-worker -g redis-worker worker.py requirements.txt /opt/redis-queue-worker/
+sudo -u redis-worker python3 -m venv /opt/redis-queue-worker/.venv
+sudo -u redis-worker /opt/redis-queue-worker/.venv/bin/pip install \
+  -r /opt/redis-queue-worker/requirements.txt
+sudo install -m 0640 -o root -g redis-worker /dev/null /etc/redis-queue-worker.env
+```
+
+In `/etc/redis-queue-worker.env` können folgende Werte gesetzt werden:
+
+```ini
+REDIS_URL=redis://127.0.0.1:6379/0
+REDIS_INPUT_QUEUE=worker:jobs
+REDIS_PROCESSING_QUEUE=worker:processing
+REDIS_RESULTS_QUEUE=worker:results
+LOG_LEVEL=INFO
+```
+
+Die Datei kann Redis-Zugangsdaten enthalten und muss deshalb für andere
+Benutzer unlesbar bleiben. Für Redis über ein nicht vertrauenswürdiges Netzwerk
+sollte eine TLS-Redis-URL (`rediss://`) und ein geeignetes
+Zugangsdaten-/Zertifikatsmanagement verwendet werden.
+
+Installiere die Unit-Datei und starte den Dienst:
+
+```sh
+sudo install -m 0644 redis-queue-worker.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now redis-queue-worker.service
+```
+
+## Betrieb
+
+```sh
+sudo systemctl status redis-queue-worker.service
+sudo journalctl -u redis-queue-worker.service -f
+sudo systemctl stop redis-queue-worker.service
+sudo systemctl start redis-queue-worker.service
+```
+
+`SIGTERM` und `SIGINT` lösen einen kontrollierten Stopp aus. Bei
+Redis-Verbindungsfehlern versucht der Worker die Verbindung mit exponentieller
+Wartezeit erneut. Nachrichten, die beim Beenden noch in der Verarbeitungsliste
+liegen, werden beim nächsten Start zurück in die Eingabeliste verschoben.
+Wenn der Prozess während eines Redis-Ausfalls beendet wird, bleibt eine
+unbestätigte Nachricht ebenfalls zur Wiederaufnahme gespeichert.
+
+## Nachrichtenformat
+
+Produzenten schreiben JSON als String in die Eingabeliste, zum Beispiel:
+
+```sh
+redis-cli LPUSH worker:jobs '{"id":"example-1","value":42}'
+```
+
+Ergebnisse werden als JSON in `worker:results` angefügt und können mit
+`redis-cli RPOP worker:results` gelesen werden. Gültige JSON-Nachrichten
+erhalten den Status `acknowledged`; ungültige Nachrichten erhalten den Status
+`rejected`. Die Listen dürfen nicht denselben Namen haben. Für diesen
+Beispiel-Worker sollte jeweils nur eine Instanz betrieben werden. Clients auf
+verschiedenen Geräten können dieselben Listen verwenden, sofern sie Redis
+sicher erreichen können.
+
+## Tests
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 -m unittest -v test_worker.py
+```

@@ -1,0 +1,27 @@
+[Unit]
+Description=Redis queue acknowledgement worker
+Wants=network-online.target
+After=network-online.target redis-server.service
+
+[Service]
+Type=simple
+User=redis-worker
+Group=redis-worker
+WorkingDirectory=/opt/redis-queue-worker
+EnvironmentFile=-/etc/redis-queue-worker.env
+ExecStart=/opt/redis-queue-worker/.venv/bin/python /opt/redis-queue-worker/worker.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target
