@@ -75,3 +75,10 @@ python3 .github/verify-tracked-files.py
 
 An earlier, incomplete note is retained in [HIDDEN_LAYERS.md](HIDDEN_LAYERS.md)
 for historical context; this file is the current inventory.
+
+## OWNERSHIP AND LICENCE (MERGED, CAPITAL)
+
+- OWNER: **BASSAM ALI ALNAHDI (BASSAMNSL88)** — https://github.com/bassamnsl88 — bassamnsl88@gmail.com
+- LICENCE: MIT — merged into a single file: `LICENSE` (contains both the fork licence copy and upstream `COPYING`).
+- CAPSULE: see `## CAPSULE — MERGED LICENCE (LICENSE + COPYING)` in LICENSE.
+- UPSTREAM: bitcoin/bitcoin (MIT); fork ownership does not claim upstream code.
