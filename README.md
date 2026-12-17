@@ -1,7 +1,10 @@
 > Fork of [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin), maintained by
 > [bassamnsl88](https://github.com/bassamnsl88). Bitcoin Core upstream code
-> remains under the MIT License; see [COPYING](COPYING). Fork maintenance does
+> remains under the MIT License; see [LICENSE](LICENSE) (merged LICENSE + COPYING; CAPSULE — MERGED LICENCE). Fork maintenance does
 > not claim exclusive ownership of upstream code or third-party assets.
+
+
+LICENCE CAPSULE — MERGED: `LICENSE` (fork copy + upstream `COPYING`), owner BASSAM ALI ALNAHDI (BASSAMNSL88)
 
 Bitcoin Core integration/staging tree
 =====================================
@@ -23,7 +26,7 @@ Further information about Bitcoin Core is available in the [doc folder](/doc).
 License
 -------
 
-Bitcoin Core is released under the terms of the MIT license. See [COPYING](COPYING) for more
+Bitcoin Core is released under the terms of the MIT license. See [LICENSE](LICENSE) for the merged licence text (LICENSE + COPYING) and more
 information or see https://opensource.org/license/MIT.
 
 Development Process
@@ -90,6 +93,6 @@ pull from Transifex would automatically overwrite them again.
 This repository is a fork of [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin).
 The fork is maintained by [bassamnsl88](https://github.com/bassamnsl88); this
 does not transfer ownership of upstream Bitcoin Core code or third-party
-assets. Bitcoin Core is distributed under the MIT License (see [COPYING](COPYING)
+assets. Bitcoin Core is distributed under the MIT License (see [LICENSE](LICENSE) (merged LICENSE + COPYING; CAPSULE — MERGED LICENCE)
 and [LICENSE](LICENSE)). See [HIDDEN.md](HIDDEN.md) for the static
 hidden-content inventory and its limitations.
