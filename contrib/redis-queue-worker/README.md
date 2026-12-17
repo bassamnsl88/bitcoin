@@ -65,11 +65,11 @@ sudo systemctl start redis-queue-worker.service
 
 `SIGTERM` und `SIGINT` lösen einen kontrollierten Stopp aus. Bei
 Redis-Verbindungsfehlern versucht der Worker die Verbindung mit exponentieller
-Wartezeit erneut. Nach fünf fehlgeschlagenen Bestätigungen wird die Nachricht
-atomar nach `worker:dead-letter` verschoben. Die Liste behält höchstens die
-letzten 1.000 Einträge; bei einem Redis-Ausfall während dieser Verschiebung
-bleibt die Nachricht in der Verarbeitungsliste und wird beim nächsten Start
-wiederhergestellt.
+Wartezeit und Full Jitter erneut. Nach fünf fehlgeschlagenen Bestätigungen wird
+die Nachricht atomar nach `worker:dead-letter` verschoben. Die Liste behält
+höchstens die letzten 1.000 Einträge; bei einem Redis-Ausfall während dieser
+Verschiebung bleibt die Nachricht in der Verarbeitungsliste und wird beim
+nächsten Start wiederhergestellt.
 
 `redis_queue_worker.health.health_check(redis_client)` liefert `ok`,
 `processed_count`, `dead_letter_depth` und `last_error_ts` sowie die lokalen

@@ -24,6 +24,8 @@ from redis_queue_worker.queue import (
 from redis_queue_worker.recovery import (
     MAX_ACK_ATTEMPTS,
     REAP_STALE_SCRIPT,
+    MAX_RETRY_DELAY,
+    next_retry_delay,
     reap_stale,
     recover_one_message,
     run_worker,
@@ -193,6 +195,34 @@ class WorkerTests(unittest.TestCase):
         )
         self.assertGreaterEqual(result["uptime_seconds"], 0.0)
 
+    def test_next_retry_delay_uses_full_jitter_with_exponential_bound(self) -> None:
+        """The retry delay is sampled from zero to the attempt's exponential bound."""
+        with patch(
+            "redis_queue_worker.recovery.random.uniform", return_value=0.75
+        ) as uniform:
+            delay = next_retry_delay(3, base=0.5, cap=10.0)
+
+        self.assertEqual(delay, 0.75)
+        uniform.assert_called_once_with(0.0, 2.0)
+
+    def test_next_retry_delay_caps_the_exponential_bound(self) -> None:
+        """Large retry attempts never produce a delay above the configured cap."""
+        with patch(
+            "redis_queue_worker.recovery.random.uniform", return_value=4.0
+        ) as uniform:
+            delay = next_retry_delay(1000, base=0.5, cap=4.0)
+
+        self.assertLessEqual(delay, 4.0)
+        self.assertEqual(delay, 4.0)
+        uniform.assert_called_once_with(0.0, 4.0)
+
+    def test_next_retry_delay_rejects_invalid_attempts(self) -> None:
+        """Attempt numbering starts at one and must use integer values."""
+        for attempt in (0, -1, 1.5, True):
+            with self.subTest(attempt=attempt):
+                with self.assertRaisesRegex(ValueError, "positive integer"):
+                    next_retry_delay(attempt)  # type: ignore[arg-type]
+
     def test_worker_atomically_moves_message_to_results(self) -> None:
         """The worker acknowledges an input message with one atomic Redis script."""
         stop_event = threading.Event()
@@ -291,7 +321,10 @@ class WorkerTests(unittest.TestCase):
         )
         metrics = WorkerMetrics()
 
-        with patch("redis_queue_worker.recovery.time.sleep") as sleep:
+        with (
+            patch("redis_queue_worker.recovery.time.sleep") as sleep,
+            patch("redis_queue_worker.recovery.next_retry_delay", return_value=0.1),
+        ):
             run_worker(
                 client,
                 "jobs",
@@ -506,7 +539,13 @@ class WorkerTests(unittest.TestCase):
         client = RetryOnceRedis('{"id":7}', stop_event)
         metrics = WorkerMetrics()
 
-        with patch("redis_queue_worker.recovery.time.sleep") as sleep:
+        with (
+            patch("redis_queue_worker.recovery.time.sleep") as sleep,
+            patch(
+                "redis_queue_worker.recovery.next_retry_delay",
+                return_value=0.25,
+            ) as delay,
+        ):
             run_worker(
                 client,
                 "jobs",
@@ -522,7 +561,8 @@ class WorkerTests(unittest.TestCase):
             client.attempted_acknowledgements[1],
         )
         self.assertEqual(len(client.acknowledgements), 1)
-        sleep.assert_called_once_with(1)
+        sleep.assert_called_once_with(0.25)
+        delay.assert_called_once_with(1, cap=MAX_RETRY_DELAY)
         self.assertEqual(metrics.processed, 1)
         self.assertEqual(metrics.failed, 1)
         self.assertEqual(metrics.retried, 1)
