@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import math
+import random
 import threading
 import time
 from typing import Final
@@ -93,6 +94,26 @@ MAX_RETRY_DELAY: Final[int] = 30
 MAX_ACK_ATTEMPTS: Final[int] = 5
 
 
+def next_retry_delay(
+    attempt: int, base: float = 0.5, cap: float = 30
+) -> float:
+    """Return full-jitter exponential backoff bounded by ``cap`` seconds."""
+    if not isinstance(attempt, int) or isinstance(attempt, bool) or attempt < 1:
+        raise ValueError("attempt must be a positive integer")
+    if not math.isfinite(base) or base <= 0:
+        raise ValueError("base must be finite and greater than zero")
+    if not math.isfinite(cap) or cap <= 0:
+        raise ValueError("cap must be finite and greater than zero")
+
+    upper_bound = min(base, cap)
+    for _ in range(attempt - 1):
+        if upper_bound >= cap / 2:
+            upper_bound = cap
+            break
+        upper_bound *= 2
+    return random.uniform(0.0, upper_bound)
+
+
 def run_worker(
     client: QueueRedisClient,
     input_queue: str,
@@ -106,7 +127,7 @@ def run_worker(
     worker_metrics = (
         metrics if metrics is not None else DEFAULT_WORKER_METRICS
     )
-    retry_delay = 1
+    retry_attempt = 0
     pending_message: str | None = None
     pending_entry: str | None = None
     processing_registered = False
@@ -166,7 +187,7 @@ def run_worker(
             pending_entry = None
             processing_registered = False
             pending_result = ""
-            retry_delay = 1
+            retry_attempt = 0
         except RedisError as error:
             record_error()
             worker_metrics.record_failure()
@@ -202,15 +223,16 @@ def run_worker(
                     processing_registered = False
                     pending_result = ""
                     acknowledgement_attempts = 0
-                    retry_delay = 1
+                    retry_attempt = 0
                     continue
             elif pending_message is None:
                 processing_registered = False
                 pending_entry = None
             worker_metrics.record_retry()
             logger.warning("Redis operation failed; retrying: %s", error)
+            retry_attempt += 1
+            retry_delay = next_retry_delay(retry_attempt, cap=MAX_RETRY_DELAY)
             if stop_event.is_set():
                 time.sleep(retry_delay)
             else:
                 stop_event.wait(retry_delay)
-            retry_delay = min(retry_delay * 2, MAX_RETRY_DELAY)
