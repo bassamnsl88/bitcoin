@@ -10,6 +10,7 @@ from typing import Final
 from redis.exceptions import RedisError
 
 from .health import record_error
+from .metrics import DEFAULT_WORKER_METRICS, WorkerMetrics
 from .queue import (
     MAX_DEAD_LETTER_LENGTH,
     QueueRedisClient,
@@ -44,8 +45,12 @@ def run_worker(
     results_queue: str,
     stop_event: threading.Event,
     logger: logging.Logger,
+    metrics: WorkerMetrics | None = None,
 ) -> None:
     """Run the queue loop, recovering interrupted messages and retrying Redis errors."""
+    worker_metrics = (
+        metrics if metrics is not None else DEFAULT_WORKER_METRICS
+    )
     retry_delay = 1
     pending_message: str | None = None
     pending_result = ""
@@ -79,21 +84,28 @@ def run_worker(
                 pending_message,
                 pending_result,
                 logger,
+                worker_metrics,
             )
             pending_message = None
             pending_result = ""
             retry_delay = 1
         except RedisError as error:
             record_error()
+            worker_metrics.record_failure()
             if pending_message is not None:
                 acknowledgement_attempts += 1
                 if acknowledgement_attempts >= MAX_ACK_ATTEMPTS:
-                    was_dead_lettered = dead_letter_message(
-                        client,
-                        processing_queue,
-                        pending_message,
-                        acknowledgement_attempts,
-                    )
+                    try:
+                        was_dead_lettered = dead_letter_message(
+                            client,
+                            processing_queue,
+                            pending_message,
+                            acknowledgement_attempts,
+                            worker_metrics,
+                        )
+                    except RedisError:
+                        worker_metrics.record_failure()
+                        raise
                     if was_dead_lettered:
                         logger.error(
                             "Message moved to dead-letter after %s attempts "
@@ -110,6 +122,7 @@ def run_worker(
                     acknowledgement_attempts = 0
                     retry_delay = 1
                     continue
+            worker_metrics.record_retry()
             logger.warning("Redis operation failed; retrying: %s", error)
             if stop_event.is_set():
                 time.sleep(retry_delay)

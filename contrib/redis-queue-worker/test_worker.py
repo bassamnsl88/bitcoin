@@ -9,6 +9,7 @@ from unittest.mock import patch
 from redis.exceptions import RedisError
 
 from redis_queue_worker.health import health_check
+from redis_queue_worker.metrics import WorkerMetrics, snapshot
 from redis_queue_worker.queue import (
     ACK_SCRIPT,
     DEAD_LETTER_SCRIPT,
@@ -145,10 +146,35 @@ class WorkerTests(unittest.TestCase):
             {"status": "rejected", "raw": "not-json", "reason": "invalid_json"},
         )
 
+    def test_metrics_snapshot_is_json_serializable(self) -> None:
+        """Metrics counters and uptime are returned as a serializable snapshot."""
+        metrics = WorkerMetrics()
+        metrics.record_ack(8.5)
+        metrics.record_failure()
+        metrics.record_retry()
+        metrics.record_dead_letter()
+
+        result = snapshot(metrics)
+        json.dumps(result)
+
+        self.assertEqual(
+            result,
+            {
+                "processed": 1,
+                "failed": 1,
+                "dead_lettered": 1,
+                "retried": 1,
+                "last_latency_ms": 8.5,
+                "uptime_seconds": result["uptime_seconds"],
+            },
+        )
+        self.assertGreaterEqual(result["uptime_seconds"], 0.0)
+
     def test_worker_atomically_moves_message_to_results(self) -> None:
         """The worker acknowledges an input message with one atomic Redis script."""
         stop_event = threading.Event()
         client = FakeRedis('{"id":7}', stop_event)
+        metrics = WorkerMetrics()
 
         run_worker(
             client,
@@ -157,6 +183,7 @@ class WorkerTests(unittest.TestCase):
             "results",
             stop_event,
             logging.getLogger("test"),
+            metrics,
         )
 
         self.assertEqual(len(client.acknowledgements), 1)
@@ -176,12 +203,15 @@ class WorkerTests(unittest.TestCase):
             ("processing", "results", PROCESSED_COUNT_KEY, '{"id":7}'),
         )
         self.assertEqual(json.loads(result)["status"], "acknowledged")
+        self.assertEqual(metrics.processed, 1)
+        self.assertIsNotNone(metrics.last_latency_ms)
 
     def test_worker_does_not_retry_message_missing_from_processing_queue(self) -> None:
         """A missing in-flight item is logged and cleared instead of retried."""
         stop_event = threading.Event()
         client = FakeRedis('{"id":7}', stop_event)
         client.acknowledgement_result = 0
+        metrics = WorkerMetrics()
 
         with self.assertLogs("test", level="WARNING") as logs:
             run_worker(
@@ -191,10 +221,12 @@ class WorkerTests(unittest.TestCase):
                 "results",
                 stop_event,
                 logging.getLogger("test"),
+                metrics,
             )
 
         self.assertEqual(len(client.acknowledgements), 1)
         self.assertIn("Message was no longer in the processing queue", logs.output[0])
+        self.assertEqual(metrics.failed, 1)
 
     def test_worker_dead_letters_after_acknowledgement_retries_are_exhausted(
         self,
@@ -204,6 +236,7 @@ class WorkerTests(unittest.TestCase):
         client = RetryOnceRedis(
             '{"id":7}', stop_event, failures=MAX_ACK_ATTEMPTS
         )
+        metrics = WorkerMetrics()
 
         with patch("redis_queue_worker.recovery.time.sleep") as sleep:
             run_worker(
@@ -213,6 +246,7 @@ class WorkerTests(unittest.TestCase):
                 "results",
                 stop_event,
                 logging.getLogger("test"),
+                metrics,
             )
 
         self.assertEqual(len(client.attempted_acknowledgements), MAX_ACK_ATTEMPTS)
@@ -242,13 +276,17 @@ class WorkerTests(unittest.TestCase):
             },
         )
         self.assertEqual(sleep.call_count, MAX_ACK_ATTEMPTS - 1)
+        self.assertEqual(metrics.failed, MAX_ACK_ATTEMPTS)
+        self.assertEqual(metrics.retried, MAX_ACK_ATTEMPTS - 1)
+        self.assertEqual(metrics.dead_lettered, 1)
 
     def test_health_check_reports_processed_and_dead_letter_metrics(self) -> None:
         """The health probe reports the count, dead-letter depth, and last error."""
         client = FakeHealthRedis(processed_count="23", dead_letter_depth=4)
+        metrics = WorkerMetrics(processed=2, failed=1, retried=1)
 
         with patch("redis_queue_worker.health._last_error_ts", 123.5):
-            status = health_check(client)
+            status = health_check(client, metrics)
 
         self.assertEqual(
             status,
@@ -257,8 +295,15 @@ class WorkerTests(unittest.TestCase):
                 "processed_count": 23,
                 "dead_letter_depth": 4,
                 "last_error_ts": 123.5,
+                "processed": 2,
+                "failed": 1,
+                "dead_lettered": 0,
+                "retried": 1,
+                "last_latency_ms": None,
+                "uptime_seconds": status["uptime_seconds"],
             },
         )
+        self.assertGreaterEqual(status["uptime_seconds"], 0.0)
 
     def test_health_check_reports_redis_unavailable(self) -> None:
         """Redis errors make the probe unhealthy and set its error timestamp."""
@@ -266,7 +311,7 @@ class WorkerTests(unittest.TestCase):
             patch("redis_queue_worker.health._last_error_ts", None),
             patch("redis_queue_worker.health.time.time", return_value=123.5),
         ):
-            status = health_check(UnavailableHealthRedis())
+            status = health_check(UnavailableHealthRedis(), WorkerMetrics())
 
         self.assertEqual(
             status,
@@ -275,6 +320,12 @@ class WorkerTests(unittest.TestCase):
                 "processed_count": None,
                 "dead_letter_depth": None,
                 "last_error_ts": 123.5,
+                "processed": 0,
+                "failed": 0,
+                "dead_lettered": 0,
+                "retried": 0,
+                "last_latency_ms": None,
+                "uptime_seconds": status["uptime_seconds"],
             },
         )
 
@@ -283,6 +334,7 @@ class WorkerTests(unittest.TestCase):
         stop_event = threading.Event()
         client = FakeRedis("stale-message", stop_event)
         client.recovered_messages = ["stale-message"]
+        metrics = WorkerMetrics()
 
         run_worker(
             client,
@@ -291,6 +343,7 @@ class WorkerTests(unittest.TestCase):
             "results",
             stop_event,
             logging.getLogger("test"),
+            metrics,
         )
 
         self.assertEqual(
@@ -320,6 +373,7 @@ class WorkerTests(unittest.TestCase):
         """A Redis failure retries the same in-flight message and result."""
         stop_event = threading.Event()
         client = RetryOnceRedis('{"id":7}', stop_event)
+        metrics = WorkerMetrics()
 
         with patch("redis_queue_worker.recovery.time.sleep") as sleep:
             run_worker(
@@ -329,6 +383,7 @@ class WorkerTests(unittest.TestCase):
                 "results",
                 stop_event,
                 logging.getLogger("test"),
+                metrics,
             )
 
         self.assertEqual(
@@ -337,6 +392,9 @@ class WorkerTests(unittest.TestCase):
         )
         self.assertEqual(len(client.acknowledgements), 1)
         sleep.assert_called_once_with(1)
+        self.assertEqual(metrics.processed, 1)
+        self.assertEqual(metrics.failed, 1)
+        self.assertEqual(metrics.retried, 1)
 
     def test_main_rejects_duplicate_queue_names_before_connecting(self) -> None:
         """Invalid queue configuration fails before constructing a Redis client."""
