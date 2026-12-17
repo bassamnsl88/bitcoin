@@ -1,0 +1,16 @@
+name: Tracked-file readability
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read every tracked file
+        run: python3 .github/verify-tracked-files.py
