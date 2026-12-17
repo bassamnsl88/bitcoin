@@ -37,6 +37,7 @@ REDIS_URL=redis://127.0.0.1:6379/0
 REDIS_INPUT_QUEUE=worker:jobs
 REDIS_PROCESSING_QUEUE=worker:processing
 REDIS_RESULTS_QUEUE=worker:results
+REDIS_PROCESSING_MAX_AGE_SECONDS=300
 LOG_LEVEL=INFO
 ```
 
@@ -77,6 +78,12 @@ Statistiken `processed`, `failed`, `dead_lettered`, `retried`,
 letzten Redis-Fehlers im aktuellen Prozess. Die lokalen Statistiken werden als
 JSON-serialisierbare Momentaufnahme bereitgestellt; der Worker stellt selbst
 keinen HTTP-Endpunkt bereit.
+
+Ein Watchdog prüft alle 30 Sekunden die Verarbeitungszeit. Einträge, die älter
+als `REDIS_PROCESSING_MAX_AGE_SECONDS` sind (Standard: 300 Sekunden), werden
+atomar in die Eingabeliste zurückgestellt. Der Worker speichert dafür
+Zeitstempel im Redis-Sorted-Set `worker:processing:started`; diese Redis-Keys
+müssen von anderen Queue-Namen getrennt bleiben.
 
 ## Nachrichtenformat
 

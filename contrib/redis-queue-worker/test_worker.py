@@ -14,15 +14,21 @@ from redis_queue_worker.queue import (
     ACK_SCRIPT,
     DEAD_LETTER_SCRIPT,
     DEFAULT_DEAD_LETTER_QUEUE,
+    MARK_PROCESSING_SCRIPT,
     MAX_DEAD_LETTER_LENGTH,
     PROCESSED_COUNT_KEY,
+    PROCESSING_TIMESTAMPS_KEY,
+    RECOVER_SCRIPT,
     build_result,
 )
 from redis_queue_worker.recovery import (
     MAX_ACK_ATTEMPTS,
+    REAP_STALE_SCRIPT,
+    reap_stale,
     recover_one_message,
     run_worker,
 )
+from redis_queue_worker.watchdog import WATCHDOG_INTERVAL_SECONDS, run_watchdog
 from worker import main
 
 
@@ -38,6 +44,9 @@ class FakeRedis:
         self.recovery_calls: list[tuple[str, str]] = []
         self.operations: list[tuple[str, str, str]] = []
         self.acknowledgement_result = 1
+        self.stale_reaped_count = 0
+        self.processing_entries: list[tuple[object, ...]] = []
+        self.reap_calls: list[tuple[object, ...]] = []
 
     def rpoplpush(self, source: str, destination: str) -> str | None:
         """Return the next pending item, if one was configured."""
@@ -61,14 +70,28 @@ class FakeRedis:
         script: str,
         key_count: int,
         *keys_and_args: str,
-    ) -> int:
+    ) -> int | str | None:
         """Record an acknowledgement attempt and return its configured result."""
         call = (script, key_count, *keys_and_args)
         if script == DEAD_LETTER_SCRIPT:
             self.dead_letter_attempts.append(call)
-        else:
+            return self.acknowledgement_result
+        if script == ACK_SCRIPT:
             self.acknowledgements.append(call)
-        return self.acknowledgement_result
+            return self.acknowledgement_result
+        if script == MARK_PROCESSING_SCRIPT:
+            self.processing_entries.append(call)
+            return 1
+        if script == RECOVER_SCRIPT:
+            self.operations.append(("recover", keys_and_args[0], keys_and_args[1]))
+            self.recovery_calls.append((keys_and_args[0], keys_and_args[1]))
+            if self.recovered_messages:
+                return self.recovered_messages.pop(0)
+            return None
+        if script == REAP_STALE_SCRIPT:
+            self.reap_calls.append(call)
+            return self.stale_reaped_count
+        raise AssertionError(f"Unexpected Redis script: {script}")
 
 
 class RetryOnceRedis(FakeRedis):
@@ -86,7 +109,7 @@ class RetryOnceRedis(FakeRedis):
         script: str,
         key_count: int,
         *keys_and_args: str,
-    ) -> int:
+    ) -> int | str | None:
         """Raise for configured acknowledgement attempts, then use the fake result."""
         args = (script, key_count, *keys_and_args)
         if script == ACK_SCRIPT:
@@ -187,20 +210,50 @@ class WorkerTests(unittest.TestCase):
         )
 
         self.assertEqual(len(client.acknowledgements), 1)
+        self.assertEqual(len(client.processing_entries), 1)
+        (
+            mark_script,
+            mark_key_count,
+            mark_processing,
+            mark_timestamps,
+            raw,
+            entry,
+            _,
+        ) = client.processing_entries[0]
+        self.assertEqual(mark_script, MARK_PROCESSING_SCRIPT)
+        self.assertEqual(mark_key_count, 2)
+        self.assertEqual(
+            (mark_processing, mark_timestamps, raw),
+            ("processing", PROCESSING_TIMESTAMPS_KEY, '{"id":7}'),
+        )
+        self.assertEqual(json.loads(entry)["message"], '{"id":7}')
         (
             script,
             key_count,
             processing,
             results,
             processed_count_key,
-            message,
+            timestamp_key,
+            processing_entry,
             result,
         ) = client.acknowledgements[0]
         self.assertEqual(script, ACK_SCRIPT)
-        self.assertEqual(key_count, 3)
+        self.assertEqual(key_count, 4)
         self.assertEqual(
-            (processing, results, processed_count_key, message),
-            ("processing", "results", PROCESSED_COUNT_KEY, '{"id":7}'),
+            (
+                processing,
+                results,
+                processed_count_key,
+                timestamp_key,
+                json.loads(processing_entry)["message"],
+            ),
+            (
+                "processing",
+                "results",
+                PROCESSED_COUNT_KEY,
+                PROCESSING_TIMESTAMPS_KEY,
+                '{"id":7}',
+            ),
         )
         self.assertEqual(json.loads(result)["status"], "acknowledged")
         self.assertEqual(metrics.processed, 1)
@@ -251,17 +304,33 @@ class WorkerTests(unittest.TestCase):
 
         self.assertEqual(len(client.attempted_acknowledgements), MAX_ACK_ATTEMPTS)
         self.assertEqual(len(client.dead_letter_attempts), 1)
-        script, key_count, processing, dead_letters, processed_count, raw, result, limit = (
-            client.dead_letter_attempts[0]
-        )
+        (
+            script,
+            key_count,
+            processing,
+            dead_letters,
+            processed_count,
+            timestamp_key,
+            processing_entry,
+            result,
+            limit,
+        ) = client.dead_letter_attempts[0]
         self.assertEqual(script, DEAD_LETTER_SCRIPT)
-        self.assertEqual(key_count, 3)
+        self.assertEqual(key_count, 4)
         self.assertEqual(
-            (processing, dead_letters, processed_count, raw, limit),
+            (
+                processing,
+                dead_letters,
+                processed_count,
+                timestamp_key,
+                json.loads(processing_entry)["message"],
+                limit,
+            ),
             (
                 "processing",
                 DEFAULT_DEAD_LETTER_QUEUE,
                 PROCESSED_COUNT_KEY,
+                PROCESSING_TIMESTAMPS_KEY,
                 '{"id":7}',
                 str(MAX_DEAD_LETTER_LENGTH),
             ),
@@ -279,6 +348,65 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(metrics.failed, MAX_ACK_ATTEMPTS)
         self.assertEqual(metrics.retried, MAX_ACK_ATTEMPTS - 1)
         self.assertEqual(metrics.dead_lettered, 1)
+
+    def test_reap_stale_uses_timestamp_zset_and_reports_reaped_count(self) -> None:
+        """Stale messages are requeued atomically using the timestamp sorted set."""
+        client = FakeRedis("unused", threading.Event())
+        client.stale_reaped_count = 3
+
+        with patch("redis_queue_worker.recovery.time.time", return_value=1000.0):
+            reaped = reap_stale(client, "processing", "jobs", 120.0)
+
+        self.assertEqual(reaped, 3)
+        self.assertEqual(
+            client.reap_calls,
+            [
+                (
+                    REAP_STALE_SCRIPT,
+                    3,
+                    "processing",
+                    "jobs",
+                    PROCESSING_TIMESTAMPS_KEY,
+                    "880.0",
+                )
+            ],
+        )
+
+    def test_reap_stale_rejects_negative_age(self) -> None:
+        """A negative threshold cannot reap new messages unexpectedly."""
+        client = FakeRedis("unused", threading.Event())
+
+        with self.assertRaisesRegex(ValueError, "non-negative"):
+            reap_stale(client, "processing", "jobs", -1.0)
+
+    def test_watchdog_wait_is_cancel_safe_and_runs_on_interval(self) -> None:
+        """The watchdog uses interruptible waits and reaps on its configured cadence."""
+        class StopAfterOneWait:
+            def __init__(self) -> None:
+                self.waits: list[float | None] = []
+
+            def wait(self, timeout: float | None = None) -> bool:
+                self.waits.append(timeout)
+                return len(self.waits) > 1
+
+        event = StopAfterOneWait()
+        client = FakeRedis("unused", threading.Event())
+        logger = logging.getLogger("test")
+
+        with patch("redis_queue_worker.watchdog.reap_stale") as reaper:
+            run_watchdog(
+                client,
+                "processing",
+                "jobs",
+                event,
+                logger,
+                300.0,
+            )
+
+        self.assertEqual(event.waits, [WATCHDOG_INTERVAL_SECONDS] * 2)
+        reaper.assert_called_once_with(
+            client, "processing", "jobs", 300.0, logger
+        )
 
     def test_health_check_reports_processed_and_dead_letter_metrics(self) -> None:
         """The health probe reports the count, dead-letter depth, and last error."""
@@ -358,7 +486,10 @@ class WorkerTests(unittest.TestCase):
                 ("dequeue", "jobs", "processing"),
             ],
         )
-        self.assertEqual(client.acknowledgements[0][5], "stale-message")
+        self.assertEqual(
+            json.loads(client.acknowledgements[0][6])["message"],
+            "stale-message",
+        )
 
     def test_recovery_reports_whether_a_message_was_present(self) -> None:
         """Recovery returns false for an empty queue and true after moving a message."""
@@ -414,6 +545,18 @@ class WorkerTests(unittest.TestCase):
             "REDIS_INPUT_QUEUE": "jobs",
             "REDIS_PROCESSING_QUEUE": "processing",
             "REDIS_RESULTS_QUEUE": PROCESSED_COUNT_KEY,
+        }
+
+        with patch.dict(os.environ, queues):
+            with self.assertRaisesRegex(ValueError, "must be distinct"):
+                main()
+
+    def test_main_rejects_queue_name_used_by_processing_timestamp_set(self) -> None:
+        """A queue cannot reuse the Redis key reserved for processing timestamps."""
+        queues = {
+            "REDIS_INPUT_QUEUE": "jobs",
+            "REDIS_PROCESSING_QUEUE": "processing",
+            "REDIS_RESULTS_QUEUE": PROCESSING_TIMESTAMPS_KEY,
         }
 
         with patch.dict(os.environ, queues):
