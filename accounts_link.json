@@ -1,0 +1,41 @@
+{
+  "schema": "accounts-link/v1",
+  "primary": {
+    "login": "bassamnsl88",
+    "name": "BASSAM ALI ALNAHDI (BASSAMNSL88)",
+    "email": "bassamnsl88@gmail.com",
+    "github": "https://github.com/bassamnsl88",
+    "github_id": 364507328
+  },
+  "repositories": [
+    { "full_name": "bassamnsl88/bitcoin", "role": "owner", "upstream": "bitcoin/bitcoin" },
+    { "full_name": "bassamnsl88/bitcoin-master", "role": "owner" },
+    { "full_name": "bassamnsl88/bitcoin-core-build", "role": "owner" }
+  ],
+  "agents": {
+    "chat": {
+      "surface": "insiders.vscode.dev / VS Code Chat",
+      "sign_in": "github.com/bassamnsl88",
+      "account": "bassamnsl88",
+      "email": "bassamnsl88@gmail.com"
+    },
+    "capital": {
+      "surface": "Tester (repository variables)",
+      "account": "bassamnsl88",
+      "email": "bassamnsl88@gmail.com"
+    },
+    "gemini": {
+      "surface": "Gemini CLI / Google account",
+      "account": "bassamnsl88",
+      "email": "bassamnsl88@gmail.com"
+    }
+  },
+  "linked_to_same_account": true,
+  "verified": {
+    "method": "GET /user with repository token + OWNERS of bassamnsl88/bitcoin",
+    "login": "bassamnsl88",
+    "email_source": "OWNERS line: Email: bassamnsl88@gmail.com",
+    "local_agent_config_found": false,
+    "note": "لا يوجد إعداد ربط لـ Capital أو Gemini مخزَّن في المستودع؛ هذا الملف هو مصدر الربط الموحد."
+  }
+}
