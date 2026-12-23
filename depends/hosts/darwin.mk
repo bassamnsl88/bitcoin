@@ -48,6 +48,10 @@ darwin_STRIP=$(shell command -v llvm-strip)
 #         Disable C++ modules. We don't use these, and modules cause definition issues
 #         in the SDK, where __has_feature(modules) is used to define USE_CLANG_TYPES,
 #         which is in turn used as an include guard.
+#
+#     -ffile-prefix-map=$(OSX_SDK)=
+#
+#         Strip the SDK location from paths embedded in binaries.
 
 darwin_CC=$(clang_prog) --target=$(host) \
               -isysroot$(OSX_SDK) -nostdlibinc \
@@ -58,8 +62,8 @@ darwin_CXX=$(clangxx_prog) --target=$(host) \
                -iwithsysroot/usr/include/c++/v1 \
                -iwithsysroot/usr/include -iframeworkwithsysroot/System/Library/Frameworks
 
-darwin_CFLAGS=-mmacos-version-min=$(OSX_MIN_VERSION)
-darwin_CXXFLAGS=-mmacos-version-min=$(OSX_MIN_VERSION) -Xclang -fno-cxx-modules
+darwin_CFLAGS=-mmacos-version-min=$(OSX_MIN_VERSION) -ffile-prefix-map=$(OSX_SDK)=
+darwin_CXXFLAGS=-mmacos-version-min=$(OSX_MIN_VERSION) -Xclang -fno-cxx-modules -ffile-prefix-map=$(OSX_SDK)=
 darwin_LDFLAGS=-Wl,-platform_version,macos,$(OSX_MIN_VERSION),$(OSX_SDK_VERSION)
 
 ifneq ($(build_os),darwin)
@@ -73,6 +77,7 @@ darwin_release_CXXFLAGS=$(darwin_release_CFLAGS)
 
 darwin_debug_CFLAGS=-O1 -g
 darwin_debug_CXXFLAGS=$(darwin_debug_CFLAGS)
+darwin_debug_CPPFLAGS=-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG
 
 darwin_cmake_system_name=Darwin
 # Darwin version, which corresponds to OSX_MIN_VERSION.
